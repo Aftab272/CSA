@@ -63,7 +63,7 @@ export const initialAuthors: Author[] = [
     image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1791571656/coewr6c0n33uytwifryt.png',
     socials: {
       github: 'https://github.com/Aftab272',
-      linkedin: 'https://www.linkedin.com/in/aftab-akram-3a297b407',
+      linkedin: 'https://www.linkedin.com/in/m-aftab-akram-3a297b407',
     },
   },
   {

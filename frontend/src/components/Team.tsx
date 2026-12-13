@@ -51,7 +51,7 @@ const normalizeMember = (m: TeamMemberContent): TeamMemberContent => {
       position: 'Founder & CEO',
       role: 'Founder & CEO',
       badge: 'Founder & CEO',
-      social: { ...(m.social || {}), github: 'https://github.com/Aftab272' },
+      social: { ...(m.social || {}), github: 'https://github.com/Aftab272', linkedin: 'https://www.linkedin.com/in/m-aftab-akram-3a297b407', whatsapp: 'https://wa.me/923027434569' },
     };
   }
   if (name.includes('maryam')) {

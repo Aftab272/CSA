@@ -60,16 +60,17 @@ const defaultFooterData: FooterData = {
   ],
   contactInfo: {
     email: 'creativestackagency513@gmail.com',
-    phone: '+92 (300) 000-0000',
+    phone: '+92 302 7434569',
     address: 'Pakistan & Global Remote',
     hours: 'Mon - Fri: 9:00 AM - 6:00 PM PKT (UTC+5), Sat: 10:00 AM - 4:00 PM PKT (UTC+5)',
   },
   socialLinks: [
-    { id: '1', platform: 'Facebook', url: 'https://facebook.com/creativestackagency', enabled: true, iconName: 'facebook' },
-    { id: '2', platform: 'Instagram', url: 'https://instagram.com/creativestackagency_', enabled: true, iconName: 'instagram' },
-    { id: '3', platform: 'LinkedIn', url: 'https://linkedin.com/company/creativestack-agency', enabled: true, iconName: 'linkedin' },
-    { id: '4', platform: 'GitHub', url: 'https://github.com/creativestackagency', enabled: true, iconName: 'github' },
-    { id: '5', platform: 'WhatsApp', url: 'https://wa.me/923027434569', enabled: true, iconName: 'whatsapp' },
+    { id: '1', platform: 'Facebook', url: 'https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/', enabled: true, iconName: 'facebook' },
+    { id: '2', platform: 'Instagram', url: 'https://www.instagram.com/creativestackagency', enabled: true, iconName: 'instagram' },
+    { id: '3', platform: 'TikTok', url: 'https://www.tiktok.com/@creative.stack.ag', enabled: true, iconName: 'tiktok' },
+    { id: '4', platform: 'LinkedIn', url: 'https://www.linkedin.com/in/m-aftab-akram-3a297b407', enabled: true, iconName: 'linkedin' },
+    { id: '5', platform: 'GitHub', url: 'https://github.com/Aftab272', enabled: true, iconName: 'github' },
+    { id: '6', platform: 'WhatsApp', url: 'https://wa.me/923027434569', enabled: true, iconName: 'whatsapp' },
   ],
   copyrightText: '© {year} Creative Stack Agency. All Rights Reserved.',
   sections: {
@@ -101,6 +102,44 @@ type AdminContextType = {
   setSeoData: React.Dispatch<React.SetStateAction<SeoData>>;
 };
 
+// Official agency links (provided by Aftab, 13 Dec 2026). These always win over
+// stale saved footer data so old handles never resurface from localStorage.
+const OFFICIAL_SOCIAL_URLS: Record<string, string> = {
+  facebook: 'https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/',
+  instagram: 'https://www.instagram.com/creativestackagency',
+  tiktok: 'https://www.tiktok.com/@creative.stack.ag',
+  linkedin: 'https://www.linkedin.com/in/m-aftab-akram-3a297b407',
+  github: 'https://github.com/Aftab272',
+  whatsapp: 'https://wa.me/923027434569',
+};
+
+const normalizeFooterData = (data: FooterData): FooterData => {
+  const seen = new Set<string>();
+  const socialLinks = (data.socialLinks || []).map((link) => {
+    const key = `${link.iconName || ''} ${link.platform || ''}`.toLowerCase();
+    const officialKey = Object.keys(OFFICIAL_SOCIAL_URLS).find((k) => key.includes(k));
+    if (officialKey) {
+      seen.add(officialKey);
+      return { ...link, url: OFFICIAL_SOCIAL_URLS[officialKey], iconName: link.iconName || officialKey };
+    }
+    return link;
+  });
+  for (const fallback of defaultFooterData.socialLinks) {
+    if (!seen.has(fallback.iconName)) socialLinks.push(fallback);
+  }
+  return {
+    ...data,
+    socialLinks,
+    contactInfo: {
+      ...data.contactInfo,
+      phone:
+        !data.contactInfo?.phone || data.contactInfo.phone.includes('000-0000')
+          ? defaultFooterData.contactInfo.phone
+          : data.contactInfo.phone,
+    },
+  };
+};
+
 const AdminContext = createContext<AdminContextType | undefined>(undefined);
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
@@ -108,7 +147,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     const saved = localStorage.getItem('csa_footer_data');
     if (saved) {
       try {
-        return { ...defaultFooterData, ...JSON.parse(saved) };
+        return normalizeFooterData({ ...defaultFooterData, ...JSON.parse(saved) });
       } catch (e) {
         return defaultFooterData;
       }

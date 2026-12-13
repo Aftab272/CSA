@@ -194,7 +194,7 @@ export const defaultTeam = [
     certificates: ['Cloud DevOps Specialist', 'Modern Full-Stack Engineering'],
     social: {
       github: 'https://github.com/Aftab272',
-      linkedin: 'https://www.linkedin.com/in/aftab-akram-3a297b407',
+      linkedin: 'https://www.linkedin.com/in/m-aftab-akram-3a297b407',
     },
     portfolio: 'https://github.com/Aftab272',
     isActive: true,

@@ -30,6 +30,19 @@ export class GeminiService {
       `
 🌐 **Contact form:** www.creativestackagency.dev/contact`;
 
+// Official social links
+    if (q.match(/\b(instagram|facebook|tiktok|tik tok|linkedin|social|follow)\b/)) {
+      return (
+        `### 🔗 Follow Creative Stack Agency\n\n` +
+        `• **Facebook:** https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/\n` +
+        `• **Instagram:** https://www.instagram.com/creativestackagency (@creativestackagency)\n` +
+        `• **TikTok:** https://www.tiktok.com/@creative.stack.ag (@creative.stack.ag)\n` +
+        `• **LinkedIn:** https://www.linkedin.com/in/m-aftab-akram-3a297b407 (Muhammad Aftab Akram, Founder & CEO)\n` +
+        `• **WhatsApp:** https://wa.me/923027434569 (+92 302 7434569)\n` +
+        `• **GitHub:** https://github.com/Aftab272`
+      );
+    }
+
     // Specific specialist / member contact routing (public roster only)
     const specialists: Array<[RegExp, string]> = [
       [/\b(shopify)\b/, 'Ahmad Rafique — Shopify & AI Automation Specialist'],

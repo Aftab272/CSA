@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
-import { SiWhatsapp } from '@icons-pack/react-simple-icons';
+import { MapPin, Mail, Clock, Send, CheckCircle2, Linkedin } from 'lucide-react';
+import { SiWhatsapp, SiFacebook, SiInstagram, SiTiktok } from '@icons-pack/react-simple-icons';
 import { useLocation } from 'react-router-dom';
 import { submitInquiry } from '../lib/api';
 
@@ -117,6 +117,12 @@ export default function ContactSection() {
                       Chat with Maryam
                     </a>
                   </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5 pt-1" aria-label="Follow Creative Stack Agency on social media">
+                  <a href="https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/" target="_blank" rel="noopener noreferrer" aria-label="Creative Stack Agency on Facebook" className="w-10 h-10 rounded-xl flex items-center justify-center bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 transition hover:scale-105"><SiFacebook size={18} className="text-[#1877F2]" /></a>
+                  <a href="https://www.instagram.com/creativestackagency" target="_blank" rel="noopener noreferrer" aria-label="Creative Stack Agency on Instagram" className="w-10 h-10 rounded-xl flex items-center justify-center bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 transition hover:scale-105"><SiInstagram size={18} className="text-[#E4405F]" /></a>
+                  <a href="https://www.tiktok.com/@creative.stack.ag" target="_blank" rel="noopener noreferrer" aria-label="Creative Stack Agency on TikTok" className="w-10 h-10 rounded-xl flex items-center justify-center bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 transition hover:scale-105"><SiTiktok size={18} className="text-black dark:text-white" /></a>
+                  <a href="https://www.linkedin.com/in/m-aftab-akram-3a297b407" target="_blank" rel="noopener noreferrer" aria-label="Muhammad Aftab Akram on LinkedIn" className="w-10 h-10 rounded-xl flex items-center justify-center bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 transition hover:scale-105"><Linkedin size={18} className="text-[#0A66C2]" /></a>
                 </div>
               </div>
             </div>

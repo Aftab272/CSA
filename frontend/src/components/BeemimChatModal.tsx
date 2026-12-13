@@ -147,6 +147,8 @@ export default function BeemimChatModal({ isOpen, onClose }: BeemimChatModalProp
 📱 WhatsApp (Maryam, Co-Founder): +92 304 7556084
 ✉️ creativestackagency513@gmail.com
 🌐 www.creativestackagency.dev/contact`;
+    if (/(instagram|facebook|tiktok|tik tok|linkedin|social|follow)/.test(query))
+      return `Follow Creative Stack Agency:\n\n• **Facebook:** https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/\n• **Instagram:** https://www.instagram.com/creativestackagency\n• **TikTok:** https://www.tiktok.com/@creative.stack.ag\n• **LinkedIn:** https://www.linkedin.com/in/m-aftab-akram-3a297b407\n• **WhatsApp:** https://wa.me/923027434569\n• **GitHub:** https://github.com/Aftab272`;
     if (/shopify/.test(query) && /(who|expert|kon|kaun|contact|baat)/.test(query))
       return `Our Shopify specialist is **Ahmad Rafique — Shopify & AI Automation Specialist**. Message us below and we will forward your message to him.` + cta;
     if (/flutter|mobile app/.test(query) && /(who|expert|kon|kaun|contact|baat)/.test(query))

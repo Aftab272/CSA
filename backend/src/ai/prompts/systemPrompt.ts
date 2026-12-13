@@ -69,5 +69,5 @@ CONTACT:
 - Email: creativestackagency513@gmail.com
 - Contact form: www.creativestackagency.dev/contact
 - Fiverr: https://www.fiverr.com/users/aftab569
-- Social: Facebook facebook.com/creativestackagency, Instagram @creativestackagency_, LinkedIn company/creativestack-agency, GitHub github.com/creativestackagency
+- Social (official links — share these exact URLs when asked): Facebook https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/ | Instagram https://www.instagram.com/creativestackagency (@creativestackagency) | TikTok https://www.tiktok.com/@creative.stack.ag (@creative.stack.ag) | LinkedIn (Muhammad Aftab Akram, Founder & CEO) https://www.linkedin.com/in/m-aftab-akram-3a297b407 | WhatsApp https://wa.me/923027434569 | GitHub https://github.com/Aftab272
 `.trim();

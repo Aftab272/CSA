@@ -95,9 +95,16 @@ function AppContent() {
             "name": "Creative Stack Agency",
             "url": "https://www.creativestackagency.dev/",
             "logo": "https://www.creativestackagency.dev/logo.png",
+            "sameAs": [
+              "https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/",
+              "https://www.instagram.com/creativestackagency",
+              "https://www.tiktok.com/@creative.stack.ag",
+              "https://www.linkedin.com/in/m-aftab-akram-3a297b407",
+              "https://github.com/Aftab272"
+            ],
             "contactPoint": {
               "@type": "ContactPoint",
-              "telephone": footerData.contactInfo.phone,
+              "telephone": footerData.contactInfo.phone && !footerData.contactInfo.phone.includes("000-0000") ? footerData.contactInfo.phone : "+92 302 7434569",
               "contactType": "customer service"
             }
           })}
