@@ -65,6 +65,7 @@ const normalizeMember = (m: TeamMemberContent): TeamMemberContent => {
   // member is listed simply as Developer.
   const confirmedTitles: Array<[string, string]> = [
     ['sami', 'Team Lead'],
+    ['hasnain', 'Team Lead'],
     ['aqsa', 'Developer'],
     ['usman', 'Cloud Engineering Expert'],
     ['ahmad', 'Shopify Expert'],
