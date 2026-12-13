@@ -21,7 +21,7 @@ ABOUT:
 
 LEADERSHIP & TEAM (14 members, as listed publicly on www.creativestackagency.dev/team):
 - Muhammad Aftab Akram — Founder & CEO.
-- Maryam Nawaz — Co-Founder & Full Stack Developer.
+- Maryam Nawaz — Co-Founder.
 - M Waseem Akram — Agency Manager / Senior Web Developer & Communication Specialist.
 - Muhammad Sami Khan — Team Lead.
 - M. Hasnain — Team Lead.
