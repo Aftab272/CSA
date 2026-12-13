@@ -68,7 +68,7 @@ const normalizeMember = (m: TeamMemberContent): TeamMemberContent => {
     ['hasnain', 'Team Lead'],
     ['aqsa', 'Developer'],
     ['usman', 'Cloud Engineering Expert'],
-    ['ahmad', 'Shopify Expert'],
+    ['ahmad rafique', 'Shopify Expert'],
     ['iqra', 'Etsy Expert'],
   ];
   for (const [key, title] of confirmedTitles) {

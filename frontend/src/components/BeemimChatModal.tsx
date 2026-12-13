@@ -161,7 +161,7 @@ export default function BeemimChatModal({ isOpen, onClose }: BeemimChatModalProp
       return `Creative Stack Agency is a **14-member team** (Pakistan & global remote):
 
 • **Muhammad Aftab Akram** — Founder & CEO
-• **Maryam Nawaz** — Co-Founder & Full Stack Developer
+• **Maryam Nawaz** — Co-Founder
 • **M Waseem Akram** — Agency Manager
 • Plus team leads and specialists in full-stack, Flutter, Shopify, WordPress, Etsy, graphic design and cloud.
 

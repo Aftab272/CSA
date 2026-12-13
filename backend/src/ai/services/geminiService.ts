@@ -76,6 +76,40 @@ export class GeminiService {
       );
     }
 
+    // Specific role / member questions get a direct correct answer
+    const memberRoles: Array<[RegExp, string]> = [
+      [/\baftab\b/, 'Muhammad Aftab Akram — Founder & CEO'],
+      [/\bmaryam\b/, 'Maryam Nawaz — Co-Founder'],
+      [/\bwaseem\b/, 'M Waseem Akram — Agency Manager'],
+      [/\bsami\b/, 'Muhammad Sami Khan — Team Lead'],
+      [/\bhasnain\b/, 'M. Hasnain — Team Lead'],
+      [/\baqsa\b/, 'Eng. Aqsa — Developer'],
+      [/\busman\b/, 'M Usman Bari — Cloud Engineering Expert'],
+      [/\bahmad rafique\b/, 'Ahmad Rafique — Shopify Expert'],
+      [/\biqra\b/, 'Iqra — Etsy Expert'],
+      [/\bkhalil\b/, 'Khalil Ahmad — Developer'],
+      [/\bfiaz\b/, 'Fiaz Ahmad — Developer'],
+      [/\bnoman\b/, 'Muhammad Noman — Developer'],
+      [/\bshumaila\b/, 'Shumaila Zulfqar — Developer'],
+      [/\bayesha\b/, 'Ayesha Aslam — Developer'],
+    ];
+    if (q.match(/\b(role|position|title|kon|kaun|who|kya hai|hai kya|founder|lead|manager|developer|expert)\b/)) {
+      for (const [pattern, who] of memberRoles) {
+        if (q.match(pattern)) {
+          return `### 👥 Team Member\n\n**${who}** at Creative Stack Agency.\n\nFull team: www.creativestackagency.dev/team` + contactCta;
+        }
+      }
+    }
+    if (q.match(/\bagency manager\b|\bmanager kon\b|\bmanager kaun\b/)) {
+      return `### 👥 Agency Manager\n\nOur Agency Manager is **M Waseem Akram**.` + contactCta;
+    }
+    if (q.match(/\bteam leads?\b/)) {
+      return `### 👥 Team Leads\n\nOur Team Leads are **Muhammad Sami Khan** and **M. Hasnain**.\n\nFull team: www.creativestackagency.dev/team` + contactCta;
+    }
+    if (q.match(/\bcertif/)) {
+      return `### 🏅 Certifications\n\nWe do not list any Google, Meta, HubSpot or AWS certification on our website, because we only publish claims we can prove. Our work and team are on www.creativestackagency.dev/projects and www.creativestackagency.dev/team.` + contactCta;
+    }
+
     // Team / leadership (check before generic service words)
     if (q.match(/\b(team|founder|co-?founder|ceo|owner|leader|aftab|maryam|waseem|members|who (is|are|runs|leads))\b/)) {
       return (
@@ -87,7 +121,7 @@ export class GeminiService {
 ` +
         `• **Muhammad Aftab Akram** — Founder & CEO
 ` +
-        `• **Maryam Nawaz** — Co-Founder & Full Stack Developer
+        `• **Maryam Nawaz** — Co-Founder
 ` +
         `• **M Waseem Akram** — Agency Manager
 ` +
