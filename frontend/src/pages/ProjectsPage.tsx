@@ -48,20 +48,20 @@ export default function ProjectsPage() {
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="bg-white dark:bg-secondary/40 backdrop-blur-xl border border-gray-200 dark:border-white/5 rounded-3xl p-8 sm:p-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center shadow-sm">
           <div>
-            <span className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 font-display block mb-2">50+</span>
-            <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">Projects Delivered</span>
+            <span className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 font-display block mb-2">25+</span>
+            <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">Projects Showcased</span>
           </div>
           <div>
-            <span className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 font-display block mb-2">99.8%</span>
-            <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">Client Satisfaction</span>
+            <span className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 font-display block mb-2">14</span>
+            <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">Team Members</span>
           </div>
           <div>
-            <span className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-600 dark:from-yellow-400 dark:to-amber-400 font-display block mb-2">12+</span>
-            <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">Global Countries</span>
+            <span className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-600 dark:from-yellow-400 dark:to-amber-400 font-display block mb-2">9</span>
+            <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">Services Offered</span>
           </div>
           <div>
-            <span className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-400 dark:to-blue-400 font-display block mb-2">24/7</span>
-            <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">Continuous Support</span>
+            <span className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-400 dark:to-blue-400 font-display block mb-2">2025</span>
+            <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-medium">Founded</span>
           </div>
         </div>
       </section>

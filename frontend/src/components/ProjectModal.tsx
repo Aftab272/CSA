@@ -101,7 +101,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           )}
 
           <div className="flex flex-wrap gap-3 pt-3 border-t border-gray-100 dark:border-white/10">
-            {project.liveUrl && (
+            {project.liveUrl && project.liveUrl.trim() !== '' && project.liveUrl.trim() !== '#' && (
               <a 
                 href={project.liveUrl} 
                 target="_blank"

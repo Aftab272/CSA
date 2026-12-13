@@ -120,10 +120,18 @@ export default function BlogPostPage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-primary text-gray-900 dark:text-white font-sans transition-colors duration-300 flex flex-col justify-between">
       <Helmet>
-        <title>{post.seoTitle || post.title} - Creative Stack Agency</title>
-        <meta name="description" content={post.seoDescription || post.excerpt} />
+        <title>{post.seoTitle || post.title} | Creative Stack Agency</title>
+        <meta name="description" content={post.seoDescription || post.excerpt || post.title} />
+        <link rel="canonical" href={`https://www.creativestackagency.dev/blog/${post.slug}`} />
+        <meta property="og:title" content={post.seoTitle || post.title} />
+        <meta property="og:description" content={post.seoDescription || post.excerpt || post.title} />
         <meta property="og:image" content={post.featuredImage} />
         <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Creative Stack Agency" />
+        <meta property="og:url" content={`https://www.creativestackagency.dev/blog/${post.slug}`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={post.seoTitle || post.title} />
+        <meta name="twitter:description" content={post.seoDescription || post.excerpt || post.title} />
       </Helmet>
       
       <div>

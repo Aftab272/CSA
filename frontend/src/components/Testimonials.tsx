@@ -15,7 +15,15 @@ export default function Testimonials() {
     setFetchError(null);
     try {
       const data = await fetchVerifiedReviews();
-      setLocalReviews((data || []) as Review[]);
+      const cleanReviews = ((data || []) as Review[]).filter((r) => {
+        const name = (r.name || '').toLowerCase();
+        const company = (r.company || '').toLowerCase();
+        const comment = (r.comment || '').trim().toLowerCase();
+        if (name.includes('test client') || company.includes('test client')) return false;
+        if (comment.length < 12) return false;
+        return true;
+      });
+      setLocalReviews(cleanReviews);
       setCurrentIndex(0);
     } catch (err: any) {
       setLocalReviews([]);
@@ -44,11 +52,14 @@ export default function Testimonials() {
   }, [localReviews.length]);
 
   const review = localReviews[currentIndex];
+  const averageRating = localReviews.length
+    ? localReviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / localReviews.length
+    : 0;
 
   return (
     <div className="text-center">
       <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold font-display mb-3 sm:mb-4 text-gray-900 dark:text-white">What Our Clients Say</h3>
-      <p className="text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 text-xs sm:text-sm md:text-base">Verified reviews from authentic client partnerships.</p>
+      <p className="text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 text-xs sm:text-sm md:text-base">Reviews from our client partnerships.</p>
 
       {/* Loading Skeleton */}
       {isLoading && (
@@ -95,10 +106,13 @@ export default function Testimonials() {
         <>
           <div className="flex justify-center items-center mb-6 sm:mb-8 gap-1">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className="text-yellow-400 fill-current w-5 h-5 sm:w-6 sm:h-6" />
+              <Star key={i} className={i < Math.round(averageRating) ? 'text-yellow-400 fill-current w-5 h-5 sm:w-6 sm:h-6' : 'text-gray-300 dark:text-gray-600 w-5 h-5 sm:w-6 sm:h-6'} />
             ))}
             <span className="ml-2.5 sm:ml-3 text-base sm:text-xl font-bold text-gray-900 dark:text-white">
-              {review.rating ? `${review.rating}.0` : '5.0'} / 5.0
+              {averageRating.toFixed(1)} / 5.0
+            </span>
+            <span className="ml-2 text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+              ({localReviews.length} {localReviews.length === 1 ? 'review' : 'reviews'})
             </span>
           </div>
 
@@ -120,7 +134,7 @@ export default function Testimonials() {
                 </div>
                 <div className="text-left">
                   <h4 className="font-bold text-base sm:text-lg text-gray-900 dark:text-white">{review.name}</h4>
-                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">{review.company || 'Verified Client'}</p>
+                  <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">{review.company || 'Client'}</p>
                 </div>
               </div>
               <p className="text-sm sm:text-lg md:text-xl italic mb-4 sm:mb-6 text-gray-700 dark:text-gray-200 leading-relaxed">

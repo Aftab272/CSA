@@ -19,92 +19,267 @@ export class GeminiService {
    */
   private static generateSmartFallback(prompt: string, notice?: string): string {
     const q = prompt.toLowerCase();
+    const contactCta =
+      `
 
-    // 1. Greetings
+📱 **WhatsApp (Aftab, Founder & CEO):** [+92 302 7434569](https://wa.me/923027434569)` +
+      `
+📱 **WhatsApp (Maryam, Co-Founder):** [+92 304 7556084](https://wa.me/923047556084)` +
+      `
+✉️ **Email:** creativestackagency513@gmail.com` +
+      `
+🌐 **Contact form:** www.creativestackagency.dev/contact`;
+
+// Official social links
+    if (q.match(/\b(instagram|facebook|tiktok|tik tok|linkedin|social|follow)\b/)) {
+      return (
+        `### 🔗 Follow Creative Stack Agency\n\n` +
+        `• **Facebook:** https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/\n` +
+        `• **Instagram:** https://www.instagram.com/creativestackagency (@creativestackagency)\n` +
+        `• **TikTok:** https://www.tiktok.com/@creative.stack.ag (@creative.stack.ag)\n` +
+        `• **LinkedIn:** https://www.linkedin.com/in/m-aftab-akram-3a297b407 (Muhammad Aftab Akram, Founder & CEO)\n` +
+        `• **WhatsApp:** https://wa.me/923027434569 (+92 302 7434569)\n` +
+        `• **GitHub:** https://github.com/Aftab272`
+      );
+    }
+
+    // Specific specialist / member contact routing (public roster only)
+    const specialists: Array<[RegExp, string]> = [
+      [/\b(shopify)\b/, 'Ahmad Rafique — Shopify & AI Automation Specialist'],
+      [/\b(wordpress)\b/, 'Shumaila Zulfqar — WordPress Developer, and Ayesha Aslam — Full Stack & WordPress Developer'],
+      [/\b(flutter|mobile app|android app|ios app)\b/, 'Eng. Aqsa — Flutter Mobile App Developer'],
+      [/\b(etsy)\b/, 'M. Hasnain — Etsy Expert & Team Lead, and Iqra — Etsy Expert / Graphic Designer'],
+      [/\b(ui\/?ux|graphic design|logo|branding)\b/, 'Iqra — Graphic Designer, with UI/UX design handled by our design team'],
+      [/\b(backend|api|database|qa|testing)\b/, 'Fiaz Ahmad — Full Stack Developer, Backend & QA'],
+      [/\b(azure|cloud|devops)\b/, 'M Usman Bari — Microsoft Azure Cloud Engineering'],
+      [/\b(business website|company website)\b/, 'Khalil Ahmad — Business Website Expert'],
+      [/\b(mern|full ?stack|react|next\.?js|node)\b/, 'Muhammad Sami Khan (Team Lead), Muhammad Noman, M. Hasnain and our full-stack developers'],
+    ];
+    if (q.match(/\b(who|expert|developer|specialist|kon|kaun|baat|contact|message)\b/)) {
+      for (const [pattern, who] of specialists) {
+        if (q.match(pattern)) {
+          return (
+            `### 👥 Relevant Team Member\n\n` +
+            `For that, our specialist is **${who}**.\n\n` +
+            `Direct personal contacts of team members are not public, but message us on the agency WhatsApp/email below and we will forward your message to the relevant member.` + contactCta
+          );
+        }
+      }
+    }
+    if (q.match(/\bmaryam\b/) && q.match(/\b(baat|contact|message|whatsapp|call|talk)\b/)) {
+      return (
+        `### 📞 Talk to Maryam Nawaz (Co-Founder)\n\n` +
+        `Maryam's public WhatsApp is available for project inquiries:\n\n` +
+        `📱 **WhatsApp (Maryam):** [+92 304 7556084](https://wa.me/923047556084)\n` +
+        `✉️ **Email:** creativestackagency513@gmail.com\n` +
+        `🌐 **Contact form:** www.creativestackagency.dev/contact`
+      );
+    }
+
+    // Team / leadership (check before generic service words)
+    if (q.match(/\b(team|founder|co-?founder|ceo|owner|leader|aftab|maryam|waseem|members|who (is|are|runs|leads))\b/)) {
+      return (
+        `### 👥 Creative Stack Agency Team
+
+` +
+        `We are a **14-member team** based in Pakistan, working remotely with clients worldwide.
+
+` +
+        `• **Muhammad Aftab Akram** — Founder & CEO
+` +
+        `• **Maryam Nawaz** — Co-Founder & Full Stack Developer
+` +
+        `• **M Waseem Akram** — Agency Manager
+` +
+        `• **Muhammad Sami Khan** — Team Lead, Full Stack Developer
+` +
+        `• **M. Hasnain** — Etsy Expert & Team Lead, Frontend Lead
+` +
+        `• **Eng. Aqsa** — Flutter Mobile App Developer
+` +
+        `• **M Usman Bari** — Microsoft Azure Cloud Engineering
+` +
+        `• **Ahmad Rafique** — Shopify & AI Automation Specialist
+` +
+        `• **Iqra** — Etsy Expert / Graphic Designer
+` +
+        `• **Khalil Ahmad** — Business Website Expert
+` +
+        `• **Fiaz Ahmad** — Full Stack Developer, Backend & QA
+` +
+        `• **Muhammad Noman** — Full Stack MERN Developer
+` +
+        `• **Shumaila Zulfqar** — WordPress Developer
+` +
+        `• **Ayesha Aslam** — Full Stack & WordPress Developer
+
+` +
+        `Full profiles: www.creativestackagency.dev/team` + contactCta
+      );
+    }
+
+    // Courses (before pricing, so "course price" gets the course answer)
+    if (q.match(/\b(course|courses|etsy|training|admission|scholarship|student|seekhna|class)\b/)) {
+      return (
+        `### 🎓 Courses at Creative Stack Agency
+
+` +
+        `Our flagship course is **Etsy Digital Products Mastery** — a 12-module online course covering Etsy shop setup, digital products, Canva, AI tools, Etsy SEO, mockups and listings.
+
+` +
+        `• **Price:** PKR 4,999 (listed original price PKR 10,000)
+` +
+        `• **Mode:** 100% online classes with mentorship
+` +
+        `• Other tech courses are listed on the Courses page.
+
+` +
+        `Details & enrollment: www.creativestackagency.dev/courses` + contactCta
+      );
+    }
+
+    // Pricing (never invent a price)
+    if (q.match(/\b(price|pricing|cost|rate|rates|budget|charges|quote|quotation|how much|pese|paisay|qeemat)\b/)) {
+      return (
+        `### 💰 Pricing
+
+` +
+        `Our service prices are **quote-based** because every project scope is different, so I cannot give an exact price here without knowing your requirements.
+
+` +
+        `• Payment is milestone-based, in **PKR or USD**.
+` +
+        `• Share your project details and we will send a free, no-obligation quote with scope and timeline.
+` +
+        `• Small websites/MVPs are often delivered in about **2-4 weeks**, depending on scope.` + contactCta
+      );
+    }
+
+    // Timeline
+    if (q.match(/\b(timeline|turnaround|how long|delivery time|deadline|kitne din|kab tak)\b/)) {
+      return (
+        `### ⏱️ Timelines
+
+` +
+        `Delivery time depends on project scope. Small websites and MVPs are often delivered in about **2-4 weeks**; larger platforms take longer. ` +
+        `After a free discovery discussion we confirm a clear milestone timeline before work starts.` + contactCta
+      );
+    }
+
+    // Portfolio / projects
+    if (q.match(/\b(portfolio|projects|case stud|previous work|examples|samples|kaam dikhao)\b/)) {
+      return (
+        `### 🗂️ Our Work
+
+` +
+        `We showcase **25 projects** on our portfolio page — websites, e-commerce stores, UI/UX, mobile and branding work:
+
+` +
+        `www.creativestackagency.dev/projects
+
+` +
+        `Tell me what you want to build and I can point you to the closest examples.` + contactCta
+      );
+    }
+
+    // Location / hours
+    if (q.match(/\b(location|where|address|office|based|country|hours|timing|open|kahan)\b/)) {
+      return (
+        `### 📍 Location & Hours
+
+` +
+        `Creative Stack Agency is based in **Pakistan** and works **remotely with clients worldwide**.
+
+` +
+        `• **Mon-Fri:** 9:00 AM - 6:00 PM PKT (UTC+5)
+` +
+        `• **Sat:** 10:00 AM - 4:00 PM PKT (UTC+5)
+` +
+        `• **Sun:** Closed` + contactCta
+      );
+    }
+
+    // How to start / process
+    if (q.match(/\b(start|begin|process|how (do|to) (i|we)|hire|order|shuru)\b/)) {
+      return (
+        `### 🚀 How to Start a Project
+
+` +
+        `1. Message us on WhatsApp or submit the Contact form with your project details.
+` +
+        `2. Free discovery discussion to understand your scope.
+` +
+        `3. Proposal with scope, timeline and milestone-based pricing (PKR or USD).
+` +
+        `4. Design and development with progress updates.
+` +
+        `5. Launch and post-launch support during business hours.` + contactCta
+      );
+    }
+
+    // Contact
+    if (q.match(/\b(contact|talk|call|phone|email|whatsapp|fiverr|reach|rabta)\b/)) {
+      return `### 📞 Contact Creative Stack Agency` + contactCta +
+        `
+
+Business hours: Mon-Fri 9 AM-6 PM, Sat 10 AM-4 PM (PKT, UTC+5).`;
+    }
+
+    // Services
+    if (q.match(/\b(service|services|website|web|app|mobile|flutter|react|mern|wordpress|shopify|seo|marketing|design|development|kaam)\b/)) {
+      return (
+        `### 🚀 Our Services
+
+` +
+        `Creative Stack Agency (14-member team, Pakistan & global remote) offers:
+
+` +
+        `1. **Full Stack Web Development** — React, Next.js, Node.js, databases & APIs
+` +
+        `2. **WordPress Development**
+` +
+        `3. **Shopify Store Development**
+` +
+        `4. **Graphic Design**
+` +
+        `5. **Digital Marketing**
+` +
+        `6. **SEO Optimization**
+` +
+        `7. **Content Writing**
+` +
+        `8. **MS Office & Documentation**
+` +
+        `9. **UI/UX Design**
+
+` +
+        `Details: www.creativestackagency.dev/services — tell me about your project and I will guide you.` + contactCta
+      );
+    }
+
+    // Greetings
     if (q.match(/\b(hi|hello|hey|salam|aoa|assalam|kese ho|kaise ho)\b/)) {
       return (
-        `**Walaikum Assalam / Hello!** 👋\n\n` +
-        `I am **Beemim AI (بیمِم)**, the official intelligent assistant for **Creative Stack Agency**.\n\n` +
-        `Here is how I can assist you today:\n` +
-        `• 🚀 **Software & Web Development:** Details on our MERN, Next.js, and Full-Stack systems.\n` +
-        `• 📱 **Mobile Applications:** Cross-platform Flutter apps.\n` +
-        `• 🤖 **Custom AI Systems:** AI Agents, automation, and LLM integrations.\n` +
-        `• 🎓 **Etsy & Tech Courses:** 12-Module Etsy Masterclass with scholarships.\n` +
-        `• 💼 **Hire & Estimate:** Instant connection with our project leads.\n\n` +
-        `What would you like to build or learn today?`
+        `**Walaikum Assalam / Hello!** 👋
+
+` +
+        `I am **Beemim**, the AI assistant for **Creative Stack Agency** — a 14-member team from Pakistan building websites, web apps, Shopify/WordPress stores, UI/UX, SEO and digital marketing for clients worldwide.
+
+` +
+        `Ask me about our **services, team, courses, portfolio, pricing process, or how to start a project**.`
       );
     }
 
-    // 2. Services & Technology
-    if (q.match(/\b(service|services|tech|stack|development|website|web|app|mobile|flutter|react|mern|backend)\b/)) {
-      return (
-        `### 🚀 Creative Stack Agency Services\n\n` +
-        `We provide end-to-end modern digital solutions:\n\n` +
-        `1. **Full-Stack Web Development:** Next.js, React 19, TypeScript, Node.js, Express, TailwindCSS, Supabase & PostgreSQL.\n` +
-        `2. **Mobile App Development:** Production-ready Flutter & Dart cross-platform mobile apps for iOS & Android.\n` +
-        `3. **Autonomous AI Agents & SaaS:** Custom LLM workflows, Gemini integrations, automated data scrapers, and chatbots.\n` +
-        `4. **Cloud & DevOps:** Docker, AWS, Vercel, Supabase, CI/CD automated deployments.\n` +
-        `5. **Bespoke UI/UX & Graphic Design:** High-conversion modern interfaces, brand books, and marketing collateral.\n\n` +
-        `Would you like an estimate for your specific project? You can also message our team directly via WhatsApp!`
-      );
-    }
-
-    // 3. Pricing / Cost / Turnaround
-    if (q.match(/\b(price|pricing|cost|rate|rates|budget|charges|how much|turnaround|timeline)\b/)) {
-      return (
-        `### 💰 Pricing & Delivery Timelines\n\n` +
-        `• **Flexible Currency:** We accept both **PKR & USD** with flexible milestone-based contracts.\n` +
-        `• **Fast-Track Delivery:** Standard MVP releases are delivered in **2 to 4 weeks**.\n` +
-        `• **Enterprise Scalability:** Guaranteed 99.8% uptime, secure code standards, and 100% on-time delivery.\n\n` +
-        `💬 *To get a custom quote for your requirements, click the contact options (+) on the bottom right to chat with our leads on WhatsApp or Fiverr!*`
-      );
-    }
-
-    // 4. Courses & Etsy
-    if (q.match(/\b(course|courses|etsy|learn|class|classes|admission|scholarship|student)\b/)) {
-      return (
-        `### 🎓 Flagship Training: 12-Module Etsy Masterclass\n\n` +
-        `Our agency mentors run practical, hands-on digital commerce masterclasses:\n\n` +
-        `• **Duration:** 2-Month Intensive Cohort\n` +
-        `• **Mode:** 100% Online Interactive Classes\n` +
-        `• **Curriculum:** 12 modules covering store creation, digital products, Etsy SEO, mockups, automation tools, and payment gateways.\n` +
-        `• **Hands-On:** 10 live practical portfolio projects included.\n` +
-        `• 🎁 **Mega Scholarship:** The first 8 enrollees receive **100% Full Free Admission**.\n\n` +
-        `Check out the **Courses** section on our website to view full module details and enroll!`
-      );
-    }
-
-    // 5. Team & Founders
-    if (q.match(/\b(team|founder|founders|ceo|leader|sami|aftab|maryam|aqsa|who are you|members)\b/)) {
-      return (
-        `### 👥 Meet The Core Leadership at CSA\n\n` +
-        `• **M. Sami Ullah:** Full Stack Developer · Team Lead & Client Manager\n` +
-        `• **Muhammad Aftab Akram:** Founder & MERN Stack Developer · CI/CD & Cloud Integration\n` +
-        `• **Maryam Nawaz:** Co-Founder & Full Stack Developer · UI/UX & Operations\n` +
-        `• **Eng. Aqsa:** Flutter App & Mobile Solutions Engineer\n\n` +
-        `Our team combines years of production experience shipping high-reliability web and mobile applications worldwide!`
-      );
-    }
-
-    // 6. Contact / Hire
-    if (q.match(/\b(contact|hire|talk|call|phone|email|whatsapp|fiverr|reach)\b/)) {
-      return (
-        `### 📞 How to Reach Creative Stack Agency\n\n` +
-        `You can connect with us instantly through multiple channels:\n\n` +
-        `• 📱 **WhatsApp (Aftab):** [+92 302 7434569](https://wa.me/923027434569)\n` +
-        `• 📱 **WhatsApp (Maryam):** [+92 304 7556084](https://wa.me/923047556084)\n` +
-        `• 💼 **Fiverr Profile:** [Creative Stack Agency Gig](https://www.fiverr.com/users/aftab569)\n` +
-        `• ✉️ **Project Proposal:** Use the **Contact Us** page on this website.\n\n` +
-        `Click the floating (+) button at the bottom-right for instant WhatsApp and Fiverr access!`
-      );
-    }
-
-    // Default intelligent guidance
+    // Unknown: honest + human handoff (never invent)
     return (
-      `**Beemim AI:** Thank you for your question!\n\n` +
-      `At **Creative Stack Agency**, we engineer modern digital products, responsive web platforms, cross-platform Flutter mobile applications, and bespoke AI automations.\n\n` +
-      `If you have questions regarding our projects, tech stack, courses, or pricing, please ask! ` +
-      (notice ? `\n\n> ℹ️ *${notice}*` : '')
+      `I do not have a confirmed answer for that, and I do not want to guess. ` +
+      `Our team can answer it directly and accurately:` + contactCta +
+      `
+
+You can also ask me about our services, team, courses, portfolio, or how to start a project.` +
+      (notice ? `
+
+> ℹ️ *${notice}*` : '')
     );
   }
 
@@ -142,7 +317,10 @@ export class GeminiService {
         },
       });
 
-      const result = await model.generateContent(content);
+      const result = await Promise.race([
+        model.generateContent(content),
+        new Promise<never>((_, reject) => setTimeout(() => reject(new Error('AI request timed out')), 20000)),
+      ]);
       const response = await result.response;
       return response.text() || '';
     } catch (err: any) {
@@ -157,14 +335,17 @@ export class GeminiService {
           },
         });
 
-        const fallbackResult = await fallbackModel.generateContent(content);
+        const fallbackResult = await Promise.race([
+          fallbackModel.generateContent(content),
+          new Promise<never>((_, reject) => setTimeout(() => reject(new Error('AI request timed out')), 20000)),
+        ]);
         const fallbackRes = await fallbackResult.response;
         return fallbackRes.text() || '';
       } catch (fallbackErr: any) {
         let userPrompt = '';
         if (typeof content === 'string') userPrompt = content;
         else if (Array.isArray(content)) userPrompt = content[content.length - 1]?.parts?.[0]?.text || '';
-        return this.generateSmartFallback(userPrompt, `Gemini API Notice: ${fallbackErr.message || err.message}`);
+        return this.generateSmartFallback(userPrompt);
       }
     }
   }

@@ -32,6 +32,8 @@ const SUGGESTION_CHIPS = [
   { label: '💰 Pricing & Timeline', prompt: 'What are your project pricing rates and turnaround time?' },
   { label: '🎓 Etsy Masterclass', prompt: 'Tell me about the 12-Module Etsy Masterclass.' },
   { label: '📞 Contact Team', prompt: 'How can I contact and hire Creative Stack Agency directly?' },
+  { label: '👥 Meet the Team', prompt: 'Who is in the Creative Stack Agency team? Who is the CEO and Co-Founder?' },
+  { label: '🚀 Start a Project', prompt: 'How do I start a project with Creative Stack Agency?' },
 ];
 
 export default function BeemimChatModal({ isOpen, onClose }: BeemimChatModalProps) {
@@ -81,27 +83,37 @@ export default function BeemimChatModal({ isOpen, onClose }: BeemimChatModalProp
     try {
       const history = messages
         .filter((m) => m.id !== 'welcome')
+        .slice(-8)
         .map((m) => ({
           role: m.role,
-          parts: [{ text: m.content }],
+          content: m.content,
         }));
 
-      // Call backend AI chat endpoint
-      const res = await fetch(api('/api/ai/chat'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: userPrompt,
-          conversationHistory: history,
-        }),
-      });
+      // Call backend AI chat endpoint (key stays server-side; 25s timeout so
+      // the widget never hangs — on any failure the local fallback answers).
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 25000);
+      let res: Response;
+      try {
+        res = await fetch(api('/api/ai/chat'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt: userPrompt,
+            history,
+          }),
+          signal: controller.signal,
+        });
+      } finally {
+        clearTimeout(timeoutId);
+      }
 
       if (!res.ok) {
         throw new Error(`Server returned ${res.status}`);
       }
 
       const data = await res.json();
-      const replyText = data?.reply || data?.message || "I apologize, I could not generate a response right now. Please try again or reach out on WhatsApp!";
+      const replyText = data?.response || data?.reply || data?.message || generateFallbackResponse(userPrompt);
 
       const botMessage: ChatMessage = {
         id: `assistant-${Date.now()}`,
@@ -129,40 +141,52 @@ export default function BeemimChatModal({ isOpen, onClose }: BeemimChatModalProp
 
   const generateFallbackResponse = (q: string): string => {
     const query = q.toLowerCase();
-    if (query.includes('service') || query.includes('development') || query.includes('design') || query.includes('kaam')) {
-      return `Creative Stack Agency provides high-end digital services:
+    const cta = `
 
-• **Full-Stack Web Engineering:** React 19, Next.js, Node.js, Express, TypeScript, Tailwind CSS, Supabase & PostgreSQL.
-• **Mobile App Development:** Flutter cross-platform iOS & Android apps.
-• **AI & Automation:** Custom AI agents, LLM integrations, and chatbots.
-• **UI/UX Strategy & Branding:** High-conversion modern interfaces.
-• **SEO & Performance Optimization:** 95+ PageSpeed scores.`;
-    }
-    if (query.includes('price') || query.includes('cost') || query.includes('rate') || query.includes('timeline') || query.includes('pese')) {
-      return `Our pricing is flexible and tailored to your project scope:
+📱 WhatsApp (Aftab, Founder & CEO): +92 302 7434569
+📱 WhatsApp (Maryam, Co-Founder): +92 304 7556084
+✉️ creativestackagency513@gmail.com
+🌐 www.creativestackagency.dev/contact`;
+    if (/(instagram|facebook|tiktok|tik tok|linkedin|social|follow)/.test(query))
+      return `Follow Creative Stack Agency:\n\n• **Facebook:** https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/\n• **Instagram:** https://www.instagram.com/creativestackagency\n• **TikTok:** https://www.tiktok.com/@creative.stack.ag\n• **LinkedIn:** https://www.linkedin.com/in/m-aftab-akram-3a297b407\n• **WhatsApp:** https://wa.me/923027434569\n• **GitHub:** https://github.com/Aftab272`;
+    if (/shopify/.test(query) && /(who|expert|kon|kaun|contact|baat)/.test(query))
+      return `Our Shopify specialist is **Ahmad Rafique — Shopify & AI Automation Specialist**. Message us below and we will forward your message to him.` + cta;
+    if (/flutter|mobile app/.test(query) && /(who|expert|kon|kaun|contact|baat)/.test(query))
+      return `Our Flutter developer is **Eng. Aqsa — Flutter Mobile App Developer**. Message us below and we will forward your message to her.` + cta;
+    if (/wordpress/.test(query) && /(who|expert|kon|kaun|contact|baat)/.test(query))
+      return `Our WordPress developers are **Shumaila Zulfqar** and **Ayesha Aslam (Full Stack & WordPress)**. Message us below and we will forward your message.` + cta;
+    if (/maryam/.test(query) && /(baat|contact|message|whatsapp|call|talk)/.test(query))
+      return `You can message **Maryam Nawaz (Co-Founder)** on her public WhatsApp: **+92 304 7556084** (https://wa.me/923047556084).`;
+    if (/(team|founder|ceo|co-?founder|manager|members|kon hai|kaun hai)/.test(query))
+      return `Creative Stack Agency is a **14-member team** (Pakistan & global remote):
 
-• **Web & Landing Pages:** 1-2 weeks fast turnaround.
-• **Full-Stack SaaS / Web Apps:** 2-4 weeks enterprise delivery.
-• **Payment options:** Flexible milestones in PKR or USD.
+• **Muhammad Aftab Akram** — Founder & CEO
+• **Maryam Nawaz** — Co-Founder & Full Stack Developer
+• **M Waseem Akram** — Agency Manager
+• Plus team leads and specialists in full-stack, Flutter, Shopify, WordPress, Etsy, graphic design and cloud.
 
-You can message our Lead Developer directly on WhatsApp: **+92 302 7434569**!`;
-    }
-    if (query.includes('course') || query.includes('etsy') || query.includes('training') || query.includes('seekhna')) {
-      return `We offer a **12-Module Etsy Masterclass** with full mentorship and scholarships!
+Full team: www.creativestackagency.dev/team` + cta;
+    if (/(course|etsy|training|seekhna)/.test(query))
+      return `Our flagship **Etsy Digital Products Mastery** is a 12-module online course for **PKR 4,999** (listed original price PKR 10,000): shop setup, digital products, Canva, AI tools, Etsy SEO, mockups and listings. Details: www.creativestackagency.dev/courses` + cta;
+    if (/(price|cost|rate|quote|how much|pese|qeemat)/.test(query))
+      return `Our service pricing is **quote-based** because it depends on project scope, so I cannot give an exact price here. Share your requirements for a free quote (milestone-based, PKR or USD). Small websites/MVPs often take about 2-4 weeks depending on scope.` + cta;
+    if (/(contact|whatsapp|rabta|hire|start|shuru)/.test(query))
+      return `To start a project: message us below or submit the Contact form, we discuss scope for free, then send a proposal with timeline and milestone pricing.` + cta;
+    if (/(service|development|website|design|kaam|shopify|wordpress|seo|marketing)/.test(query))
+      return `Creative Stack Agency offers 9 services:
 
-• Learn shop setup, product optimization, international ranking, and store scaling.
-• Complete student portal & live interactive guidance.`;
-    }
-    if (query.includes('contact') || query.includes('whatsapp') || query.includes('rabta')) {
-      return `You can connect with our leadership right away:
+• Full Stack Web Development
+• WordPress Development
+• Shopify Store Development
+• Graphic Design
+• Digital Marketing
+• SEO Optimization
+• Content Writing
+• MS Office & Documentation
+• UI/UX Design
 
-• **Lead Developer (Aftab):** WhatsApp: +92 302 7434569
-• **Co-Founder (Maryam):** WhatsApp: +92 304 7556084
-• **Fiverr Profile:** [Order Directly on Fiverr](https://www.fiverr.com/users/aftab569)`;
-    }
-    return `Thank you for your message! At Creative Stack Agency, we engineer intelligent web applications, AI systems, and scalable digital solutions.
-
-How can we assist you with your project today? You can also message us directly on WhatsApp at **+92 302 7434569**!`;
+Details: www.creativestackagency.dev/services` + cta;
+    return `I do not have a confirmed answer for that, and I do not want to guess. Our team can answer directly:` + cta;
   };
 
   const renderFormattedContent = (content: string) => {
@@ -322,7 +346,7 @@ How can we assist you with your project today? You can also message us directly 
           </div>
 
           {/* Clean Quick Suggestion Chips */}
-          <div className="px-4 py-2.5 border-t border-white/10 bg-black/25 flex gap-2 overflow-x-auto scrollbar-none shrink-0">
+          <div className="px-4 py-2.5 border-t border-white/10 bg-black/25 flex flex-wrap gap-2 shrink-0">
             {SUGGESTION_CHIPS.map((chip, idx) => (
               <button
                 key={idx}
@@ -351,7 +375,7 @@ How can we assist you with your project today? You can also message us directly 
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask Beemim anything about CSA..."
                 disabled={isLoading}
-                className="flex-1 bg-white/5 border border-white/15 focus:border-cyan-400 text-white rounded-xl px-4 py-3 text-xs sm:text-sm placeholder-gray-500 outline-none transition disabled:opacity-50"
+                className="flex-1 min-w-0 bg-white/5 border border-white/15 focus:border-cyan-400 text-white rounded-xl px-4 py-3 text-base sm:text-sm placeholder-gray-500 outline-none transition disabled:opacity-50"
               />
               <button
                 type="submit"

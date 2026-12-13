@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 
@@ -18,14 +19,20 @@ const LegalLayout: React.FC<LegalLayoutProps> = ({ title, lastUpdated, children 
 
   return (
     <div className="min-h-screen bg-white dark:bg-primary text-gray-900 dark:text-white font-sans transition-colors duration-300">
+      <Helmet>
+        <title>{title} | Creative Stack Agency</title>
+        <meta name="description" content={`${title} for Creative Stack Agency (www.creativestackagency.dev). Last updated ${lastUpdated}.`} />
+        <meta property="og:title" content={`${title} | Creative Stack Agency`} />
+        <meta property="og:site_name" content="Creative Stack Agency" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <Navbar />
       
       <main className="pt-32 pb-24 px-6">
         <div className="max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
           >
             <Link 
               to="/" 

@@ -33,7 +33,20 @@ export default function Courses({ limit, showExploreLink }: CoursesProps) {
     setFetchError(null);
     try {
       const data = await fetchPublicCourses();
-      setCourses((data || []) as CourseContent[]);
+      const seenTitles = new Set<string>();
+      const deduped = ((data || []) as CourseContent[]).filter((course) => {
+        const key = (course.title || '').trim().toLowerCase();
+        if (key === 'etsy') return false;
+        if (seenTitles.has(key)) return false;
+        seenTitles.add(key);
+        return true;
+      }).map((course) => ({
+        ...course,
+        price: course.price ? course.price.replace(/^Rs\.?\s*/i, 'PKR ') : course.price,
+        originalPrice: (course as any).originalPrice ? String((course as any).originalPrice).replace(/^Rs\.?\s*/i, 'PKR ') : (course as any).originalPrice,
+        description: course.description ? course.description.replace('Good learning and earning way in this Website', 'Learn practical skills and start earning online.') : course.description,
+      }));
+      setCourses(deduped);
     } catch (error: any) {
       setCourses([]);
       setFetchError(error?.message || 'Cannot fetch courses from server.');
@@ -315,7 +328,7 @@ export default function Courses({ limit, showExploreLink }: CoursesProps) {
                             className="py-2 sm:py-2.5 px-2.5 sm:px-3.5 rounded-xl border border-gray-300 dark:border-white/15 text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-cyan-400 hover:border-blue-500/40 text-[11px] sm:text-xs font-bold transition-all cursor-pointer flex items-center gap-1"
                           >
                             <BookOpen size={12} />
-                            <span>Detail</span>
+                            <span>Details</span>
                           </button>
 
                           {/* Enroll Track Button */}

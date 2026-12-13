@@ -35,7 +35,7 @@ export default function ScrollToTop() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 15 }}
           onClick={scrollToTop}
-          className="fixed bottom-6 left-6 md:bottom-8 md:left-8 w-14 h-14 rounded-full flex items-center justify-center bg-primary/80 dark:bg-zinc-900/80 backdrop-blur-md text-accent border border-white/10 shadow-2xl hover:shadow-[0_0_20px_rgba(0,212,255,0.45)] z-50 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent group"
+          className="fixed bottom-4 left-3 sm:bottom-6 sm:left-6 md:bottom-8 md:left-8 w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center bg-primary/80 dark:bg-zinc-900/80 backdrop-blur-md text-accent border border-white/10 shadow-2xl hover:shadow-[0_0_20px_rgba(0,212,255,0.45)] z-50 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent group"
           aria-label="Scroll Back to Top"
           title="Scroll to Top"
         >

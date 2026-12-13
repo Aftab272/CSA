@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import ProgressBar from './components/ProgressBar';
 import Hero from './components/Hero';
@@ -13,9 +13,7 @@ import ReviewsSection from './components/ReviewsSection';
 import Footer from './components/Footer';
 import Projects from './components/Projects';
 import FloatingContact from './components/FloatingContact';
-import LoadingScreen from './components/LoadingScreen';
 import ScrollToTop from './components/ScrollToTop';
-import { AnimatePresence } from 'motion/react';
 import { Helmet } from 'react-helmet-async';
 import { AdminProvider, useAdmin } from './context/AdminContext';
 import AdContainer from './components/AdContainer';
@@ -25,27 +23,28 @@ import CookieConsentBanner from './components/CookieConsentBanner';
 import { Rocket, Sparkles, ShieldCheck, Zap, ArrowRight, Code2, CheckCircle2 } from 'lucide-react';
 
 
-import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Link, Navigate } from 'react-router-dom';
 import { BlogProvider } from './context/BlogContext';
-import BlogHome from './pages/BlogHome';
-import BlogPostPage from './pages/BlogPostPage';
-import PrivacyPolicy from './pages/legal/PrivacyPolicy';
-import TermsAndConditions from './pages/legal/TermsAndConditions';
-import Disclaimer from './pages/legal/Disclaimer';
-import CookiePolicy from './pages/legal/CookiePolicy';
-import RefundPolicy from './pages/legal/RefundPolicy';
-import CancellationPolicy from './pages/legal/CancellationPolicy';
-import CopyrightPolicy from './pages/legal/CopyrightPolicy';
-import AcceptableUsePolicy from './pages/legal/AcceptableUsePolicy';
-import TeamPage from './pages/TeamPage';
-import CoursesPage from './pages/CoursesPage';
-import AboutPage from './pages/AboutPage';
-import ServicesPage from './pages/ServicesPage';
-import ProjectsPage from './pages/ProjectsPage';
-import ContactPage from './pages/ContactPage';
-import AdminDashboardPage from './pages/AdminDashboardPage';
-import NotFoundPage from './pages/NotFoundPage';
-import OfflinePage from './pages/OfflinePage';
+// Route-level code splitting: pages load on demand instead of in the first bundle.
+const BlogHome = lazy(() => import('./pages/BlogHome'));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
+const PrivacyPolicy = lazy(() => import('./pages/legal/PrivacyPolicy'));
+const TermsAndConditions = lazy(() => import('./pages/legal/TermsAndConditions'));
+const Disclaimer = lazy(() => import('./pages/legal/Disclaimer'));
+const CookiePolicy = lazy(() => import('./pages/legal/CookiePolicy'));
+const RefundPolicy = lazy(() => import('./pages/legal/RefundPolicy'));
+const CancellationPolicy = lazy(() => import('./pages/legal/CancellationPolicy'));
+const CopyrightPolicy = lazy(() => import('./pages/legal/CopyrightPolicy'));
+const AcceptableUsePolicy = lazy(() => import('./pages/legal/AcceptableUsePolicy'));
+const TeamPage = lazy(() => import('./pages/TeamPage'));
+const CoursesPage = lazy(() => import('./pages/CoursesPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+const OfflinePage = lazy(() => import('./pages/OfflinePage'));
 import { useNetworkStatus } from './components/OfflineNoticeBanner';
 import ErrorBoundary from './components/ErrorBoundary';
 import { WifiOff } from 'lucide-react';
@@ -61,14 +60,8 @@ function RouteScrollReset() {
 }
 
 function AppContent() {
-  const [isLoading, setIsLoading] = useState(true);
   const { footerData, seoData } = useAdmin();
   const isOnline = useNetworkStatus();
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 2000);
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
       <div className="min-h-screen bg-primary text-gray-900 dark:text-white transition-colors duration-300 relative overflow-hidden">
@@ -81,14 +74,17 @@ function AppContent() {
       <Helmet>
         <title>{seoData.siteTitle}</title>
         <meta name="description" content={seoData.metaDescription} />
-        <link rel="canonical" href={window.location.href} />
+        <link rel="canonical" href="https://www.creativestackagency.dev/" />
         <link rel="icon" type="image/svg+xml" href="/logo-white.svg?v=white4" />
         <link rel="icon" type="image/png" href="/favicon-32x32.png?v=white4" />
         <link rel="shortcut icon" href="/favicon.ico?v=white4" />
         <meta property="og:title" content={seoData.siteTitle} />
         <meta property="og:description" content={seoData.metaDescription} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={window.location.href} />
+        <meta property="og:url" content="https://www.creativestackagency.dev/" />
+        <meta property="og:site_name" content="Creative Stack Agency" />
+        <meta property="og:image" content="https://www.creativestackagency.dev/logo.png" />
+        <meta name="twitter:image" content="https://www.creativestackagency.dev/logo.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={seoData.siteTitle} />
         <meta name="twitter:description" content={seoData.metaDescription} />
@@ -97,19 +93,23 @@ function AppContent() {
             "@context": "https://schema.org",
             "@type": "Organization",
             "name": "Creative Stack Agency",
-            "url": window.location.href,
-            "logo": footerData.logoUrl || "https://creativestackagency.dev/logo.png",
+            "url": "https://www.creativestackagency.dev/",
+            "logo": "https://www.creativestackagency.dev/logo.png",
+            "sameAs": [
+              "https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/",
+              "https://www.instagram.com/creativestackagency",
+              "https://www.tiktok.com/@creative.stack.ag",
+              "https://www.linkedin.com/in/m-aftab-akram-3a297b407",
+              "https://github.com/Aftab272"
+            ],
             "contactPoint": {
               "@type": "ContactPoint",
-              "telephone": footerData.contactInfo.phone,
+              "telephone": footerData.contactInfo.phone && !footerData.contactInfo.phone.includes("000-0000") ? footerData.contactInfo.phone : "+92 302 7434569",
               "contactType": "customer service"
             }
           })}
         </script>
       </Helmet>
-      <AnimatePresence mode="wait">
-        {isLoading && <LoadingScreen />}
-      </AnimatePresence>
       <Analytics />
       
       <ProgressBar />
@@ -247,7 +247,7 @@ function AppContent() {
                         <Sparkles size={15} />
                         <span className="text-[11px] font-extrabold uppercase">Rating</span>
                       </div>
-                      <p className="text-xs font-bold text-gray-900 dark:text-white">5.0 ★ Client Praise</p>
+                      <p className="text-xs font-bold text-gray-900 dark:text-white">Client-focused delivery</p>
                     </div>
                   </div>
 
@@ -255,7 +255,7 @@ function AppContent() {
                   <div className="pt-2 border-t border-gray-100 dark:border-white/5 flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400 font-medium">
                     <span className="flex items-center gap-1">
                       <CheckCircle2 size={13} className="text-emerald-500" />
-                      100% On-Time Delivery
+                      Clear timelines & updates
                     </span>
                     <span>PKR / USD Flexible</span>
                   </div>
@@ -280,6 +280,7 @@ export default function App() {
           <Router>
             <RouteScrollReset />
             <CookieConsentBanner />
+            <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
             <Routes>
               <Route path="/" element={<AppContent />} />
               <Route path="/about" element={<AboutPage />} />
@@ -295,6 +296,7 @@ export default function App() {
               <Route path="/offline" element={<OfflinePage />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+              <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
               <Route path="/disclaimer" element={<Disclaimer />} />
               <Route path="/cookie-policy" element={<CookiePolicy />} />
               <Route path="/refund-policy" element={<RefundPolicy />} />
@@ -304,6 +306,7 @@ export default function App() {
               {/* Catch-all 404 Route for SEO & AdSense compliance */}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
+            </Suspense>
           </Router>
         </BlogProvider>
       </AdminProvider>

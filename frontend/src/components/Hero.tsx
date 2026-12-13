@@ -16,7 +16,7 @@ export default function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  const fullText = "Engineering Intelligent Digital Experiences";
+  const fullText = "We build websites and web apps that bring you clients.";
 
   // Continuous Typewriter (Write -> Pause -> Erase -> Repeat)
   useEffect(() => {
@@ -64,6 +64,14 @@ export default function Hero() {
 
     video.muted = true;
     video.defaultMuted = true;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = Boolean((navigator as any).connection?.saveData);
+    if (prefersReducedMotion || saveData) {
+      video.pause();
+      setIsPlaying(false);
+      return;
+    }
     
     const playVideo = () => {
       const playPromise = video.play();
@@ -249,7 +257,7 @@ export default function Hero() {
           playsInline
           // @ts-ignore
           webkit-playsinline="true"
-          preload="auto"
+          preload="metadata"
           onLoadedData={() => {
             setIsVideoLoaded(true);
             setIsPlaying(true);
@@ -329,8 +337,9 @@ export default function Hero() {
           {/* Main Headline */}
           <div className="min-h-[75px] xs:min-h-[95px] sm:min-h-[130px] lg:min-h-[155px] flex items-center justify-center lg:justify-start">
             <h1 className="text-[1.65rem] xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-display leading-[1.18] sm:leading-[1.12] tracking-tight text-gray-900 dark:text-white drop-shadow-sm">
-              {text}
-              <span className="animate-pulse text-blue-600 dark:text-accent font-light">|</span>
+              <span className="sr-only">{fullText}</span>
+              <span aria-hidden="true">{text}</span>
+              <span aria-hidden="true" className="animate-pulse text-blue-600 dark:text-accent font-light">|</span>
             </h1>
           </div>
 
@@ -341,7 +350,7 @@ export default function Hero() {
             transition={{ delay: 0.2, duration: 0.6 }}
             className="text-xs xs:text-sm sm:text-base lg:text-lg text-gray-700 dark:text-gray-200 max-w-2xl font-normal leading-relaxed mx-auto lg:mx-0 px-1 sm:px-0"
           >
-            We combine artificial intelligence, cutting-edge full-stack architecture, and high-conversion UI/UX strategy to turn ambitious concepts into market-defining digital products.
+            Creative Stack Agency is a 14-member team from Pakistan working with businesses worldwide — web development, Shopify and WordPress stores, UI/UX design, SEO and digital marketing, under one roof.
           </motion.p>
 
           {/* Tech Badges Chips */}
@@ -381,7 +390,7 @@ export default function Hero() {
               to="/projects"
               className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl font-bold border border-gray-300 dark:border-white/15 bg-white/80 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 active:scale-[0.98] text-gray-900 dark:text-white transition-all duration-300 text-center transform hover:-translate-y-0.5 text-sm sm:text-base shadow-sm backdrop-blur-md flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>Explore Case Studies</span>
+              <span>See Our Work</span>
               <ExternalLink size={16} />
             </Link>
           </motion.div>
@@ -394,16 +403,16 @@ export default function Hero() {
             className="pt-4 sm:pt-6 border-t border-gray-200 dark:border-white/10 grid grid-cols-3 gap-2 sm:gap-4 max-w-lg mx-auto lg:mx-0 text-center sm:text-left px-1 sm:px-0"
           >
             <div className="p-1 sm:p-0">
-              <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-blue-600 dark:text-accent font-display">50+</div>
-              <div className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 font-medium leading-tight mt-0.5">Shipped Products</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-blue-600 dark:text-accent font-display">25+</div>
+              <div className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 font-medium leading-tight mt-0.5">Projects Showcased</div>
             </div>
             <div className="p-1 sm:p-0">
-              <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 font-display">99.8%</div>
-              <div className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 font-medium leading-tight mt-0.5">Client Success</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 font-display">14</div>
+              <div className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 font-medium leading-tight mt-0.5">Team Members</div>
             </div>
             <div className="p-1 sm:p-0">
-              <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-display">&lt;15ms</div>
-              <div className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 font-medium leading-tight mt-0.5">Engineered Latency</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-display">9</div>
+              <div className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 font-medium leading-tight mt-0.5">Services Offered</div>
             </div>
           </motion.div>
         </div>
@@ -494,7 +503,7 @@ export default function Hero() {
                         </p>
                         <div className="pt-1.5 sm:pt-2 flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 font-mono">
                           <Activity size={12} className="text-emerald-500 animate-pulse shrink-0" />
-                          <span className="truncate">Compiled in 184ms • Zero vulnerabilities</span>
+                          <span className="truncate">Build checks passed • Security headers enabled</span>
                         </div>
                       </div>
                     </div>
@@ -526,15 +535,15 @@ export default function Hero() {
                   >
                     <div className="p-2.5 sm:p-3 bg-gray-100 dark:bg-white/5 rounded-lg sm:rounded-xl border border-gray-200 dark:border-white/10 flex justify-between items-center text-[10px] sm:text-xs">
                       <span className="text-gray-600 dark:text-gray-400 font-mono">Core Web Vitals</span>
-                      <span className="text-emerald-600 dark:text-emerald-400 font-bold font-mono">100 / 100 Score</span>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-bold font-mono">Optimized</span>
                     </div>
                     <div className="p-2.5 sm:p-3 bg-gray-100 dark:bg-white/5 rounded-lg sm:rounded-xl border border-gray-200 dark:border-white/10 flex justify-between items-center text-[10px] sm:text-xs">
                       <span className="text-gray-600 dark:text-gray-400 font-mono">API Response Speed</span>
-                      <span className="text-blue-600 dark:text-blue-400 font-bold font-mono">&lt; 14ms (P99)</span>
+                      <span className="text-blue-600 dark:text-blue-400 font-bold font-mono">Fast by design</span>
                     </div>
                     <div className="p-2.5 sm:p-3 bg-gray-100 dark:bg-white/5 rounded-lg sm:rounded-xl border border-gray-200 dark:border-white/10 flex justify-between items-center text-[10px] sm:text-xs">
                       <span className="text-gray-600 dark:text-gray-400 font-mono">Security Grade</span>
-                      <span className="text-indigo-600 dark:text-indigo-400 font-bold font-mono">A+ Rated (Strict CSP)</span>
+                      <span className="text-indigo-600 dark:text-indigo-400 font-bold font-mono">Strict CSP</span>
                     </div>
                   </motion.div>
                 )}
@@ -543,7 +552,7 @@ export default function Hero() {
                 <div className="pt-2.5 sm:pt-4 mt-auto border-t border-gray-200 dark:border-white/10 flex items-center justify-between text-[10px] sm:text-xs">
                   <div className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
                     <ShieldCheck size={13} className="text-blue-500 shrink-0" />
-                    <span className="truncate">Certified Quality Delivery</span>
+                    <span className="truncate">Quality-checked delivery</span>
                   </div>
                   <Link 
                     to="/about"

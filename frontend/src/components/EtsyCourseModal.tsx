@@ -76,7 +76,7 @@ export default function EtsyCourseModal({ onClose }: EtsyCourseModalProps) {
           </p>
 
           {/* Tab Navigation */}
-          <div className="flex items-center gap-2 mt-5 overflow-x-auto pb-1 scrollbar-none border-b border-gray-200 dark:border-white/10">
+          <div className="flex flex-wrap items-center gap-2 mt-5 pb-1 border-b border-gray-200 dark:border-white/10">
             <button
               onClick={() => setActiveTab('syllabus')}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all shrink-0 ${

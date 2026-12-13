@@ -2049,7 +2049,6 @@ export default function AdminDashboardPage() {
                             <p className="font-semibold text-white">{item.name}</p>
                             {(item.badge || item.social?.badge) && (
                               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1">
-                                <span>👑</span>
                                 <span>{item.badge || item.social?.badge}</span>
                               </span>
                             )}

@@ -45,7 +45,7 @@ export default function FloatingContact() {
       <BeemimChatModal isOpen={isAiOpen} onClose={() => setIsAiOpen(false)} />
 
       {/* Floating Action Button Container */}
-      <div className="fixed right-3.5 bottom-5 sm:right-6 sm:bottom-8 z-50 flex flex-col items-end gap-3 select-none">
+      <div className="fixed right-3 bottom-4 sm:right-6 sm:bottom-8 z-50 flex flex-col items-end gap-3 select-none">
         
         {/* Expanded Contact Buttons (Animates up when + is clicked) */}
         <AnimatePresence>
@@ -122,7 +122,7 @@ export default function FloatingContact() {
               whileHover={{ scale: 1.08, y: -2 }}
               whileTap={{ scale: 0.92 }}
               onClick={() => setIsAiOpen(true)}
-              className="relative w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-gradient-to-tr from-blue-700 via-indigo-600 to-cyan-500 text-white shadow-xl shadow-blue-500/40 flex items-center justify-center transition-all cursor-pointer overflow-hidden border border-white/25"
+              className="relative w-12 h-12 sm:w-15 sm:h-15 rounded-full bg-gradient-to-tr from-blue-700 via-indigo-600 to-cyan-500 text-white shadow-xl shadow-blue-500/40 flex items-center justify-center transition-all cursor-pointer overflow-hidden border border-white/25"
               aria-label="Open Beemim AI Assistant"
             >
               {/* Inner sheen */}
@@ -148,7 +148,7 @@ export default function FloatingContact() {
               whileHover={{ scale: 1.08, y: -2 }}
               whileTap={{ scale: 0.92 }}
               onClick={() => setIsContactOpen((prev) => !prev)}
-              className={`relative w-14 h-14 sm:w-15 sm:h-15 rounded-full text-white shadow-xl transition-all cursor-pointer flex items-center justify-center border border-white/25 overflow-hidden ${
+              className={`relative w-12 h-12 sm:w-15 sm:h-15 rounded-full text-white shadow-xl transition-all cursor-pointer flex items-center justify-center border border-white/25 overflow-hidden ${
                 isContactOpen
                   ? 'bg-gradient-to-tr from-rose-600 to-pink-500 shadow-rose-500/40'
                   : 'bg-gradient-to-tr from-emerald-600 via-teal-600 to-green-500 shadow-emerald-500/40'

@@ -104,7 +104,7 @@ export default function ServiceModal({ service, onClose }: ServiceModalProps) {
                 ))}
                 <div className="flex items-center gap-2.5 text-xs sm:text-sm text-gray-800 dark:text-gray-200 font-medium">
                   <CheckCircle size={16} className="text-blue-500 dark:text-cyan-400 shrink-0" />
-                  <span>24/7 Dedicated Support</span>
+                  <span>Dedicated Support</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-xs sm:text-sm text-gray-800 dark:text-gray-200 font-medium">
                   <CheckCircle size={16} className="text-blue-500 dark:text-cyan-400 shrink-0" />

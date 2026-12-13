@@ -116,7 +116,7 @@ export default function ReviewForm() {
                   <option>Web Development</option>
                   <option>WordPress Development</option>
                   <option>Shopify Store Development</option>
-                  <option>Graphic Designing</option>
+                  <option>Graphic Design</option>
                   <option>UI/UX Design</option>
                   <option>Digital Marketing</option>
                   <option>SEO</option>

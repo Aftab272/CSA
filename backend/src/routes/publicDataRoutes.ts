@@ -171,7 +171,7 @@ export const fallbackTeam = [
     intro: 'Sami leads the team and communicates directly with clients to understand their requirements. He designs system architecture, oversees deployments, and mentors the team. Alongside leadership, he actively writes code to ensure smooth and timely project delivery.',
     education: 'BS Computer Science (5th Semester) – COMSATS University Islamabad',
     projects: '30+ Production Applications',
-    achievements: 'Architected and launched enterprise systems with 99.8% uptime and scalable cloud infrastructure.',
+    achievements: 'Architected and launched enterprise systems with scalable cloud infrastructure.',
     skills: ['React.js', 'Next.js', 'Node.js', 'Express', 'System Architecture', 'Supabase'],
     certificates: ['Full Stack Systems Architect', 'Enterprise Cloud & DevOps'],
     social: {
@@ -185,9 +185,9 @@ export const fallbackTeam = [
   {
     _id: 'tm-2',
     id: 2,
-    name: 'M. Aftab Akram',
-    position: 'Full Stack Developer · (Deployment & Integration)',
-    role: 'Full Stack Developer',
+    name: 'Muhammad Aftab Akram',
+    position: 'Founder & CEO',
+    role: 'Founder & CEO',
     experience: '4+ Years',
     rating: 5,
     testimonial: 'Aftab specializes in modern full-stack development, continuous integration, cloud deployments, server optimization, and seamless third-party API architectures.',
@@ -200,7 +200,7 @@ export const fallbackTeam = [
     certificates: ['Cloud DevOps Specialist', 'Modern Full-Stack Engineering'],
     social: {
       github: 'https://github.com/Aftab272',
-      linkedin: 'https://www.linkedin.com/in/aftab-akram-3a297b407',
+      linkedin: 'https://www.linkedin.com/in/m-aftab-akram-3a297b407',
     },
     portfolio: 'https://github.com/Aftab272',
     isActive: true,

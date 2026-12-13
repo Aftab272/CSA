@@ -123,7 +123,7 @@ const PrivacyPolicy: React.FC = () => {
         <p>
           If you have questions, inquiries, or comments about this Privacy Policy or wish to exercise your data rights, please contact our administrative team:
           <br />
-          <strong>Email:</strong> <a href="mailto:privacy@creativestackagency.dev" className="text-blue-500 underline">privacy@creativestackagency.dev</a> or <a href="mailto:creativestackagency@gmail.com" className="text-blue-500 underline">creativestackagency@gmail.com</a>
+          <strong>Email:</strong> <a href="mailto:creativestackagency513@gmail.com" className="text-blue-500 underline">creativestackagency513@gmail.com</a> or <a href="mailto:creativestackagency513@gmail.com" className="text-blue-500 underline">creativestackagency513@gmail.com</a>
           <br />
           <strong>Website:</strong> <a href="https://creativestackagency.dev" className="text-blue-500 underline">https://creativestackagency.dev</a>
         </p>

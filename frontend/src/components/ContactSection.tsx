@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, Mail, Clock, Send, CheckCircle2 } from 'lucide-react';
-import { SiWhatsapp } from '@icons-pack/react-simple-icons';
+import { MapPin, Mail, Clock, Send, CheckCircle2, Linkedin } from 'lucide-react';
+import { SiWhatsapp, SiFacebook, SiInstagram, SiTiktok } from '@icons-pack/react-simple-icons';
 import { useLocation } from 'react-router-dom';
 import { submitInquiry } from '../lib/api';
 
@@ -118,6 +118,12 @@ export default function ContactSection() {
                     </a>
                   </div>
                 </div>
+                <div className="flex flex-wrap items-center gap-2.5 pt-1" aria-label="Follow Creative Stack Agency on social media">
+                  <a href="https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/" target="_blank" rel="noopener noreferrer" aria-label="Creative Stack Agency on Facebook" className="w-10 h-10 rounded-xl flex items-center justify-center bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 transition hover:scale-105"><SiFacebook size={18} className="text-[#1877F2]" /></a>
+                  <a href="https://www.instagram.com/creativestackagency" target="_blank" rel="noopener noreferrer" aria-label="Creative Stack Agency on Instagram" className="w-10 h-10 rounded-xl flex items-center justify-center bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 transition hover:scale-105"><SiInstagram size={18} className="text-[#E4405F]" /></a>
+                  <a href="https://www.tiktok.com/@creative.stack.ag" target="_blank" rel="noopener noreferrer" aria-label="Creative Stack Agency on TikTok" className="w-10 h-10 rounded-xl flex items-center justify-center bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 transition hover:scale-105"><SiTiktok size={18} className="text-black dark:text-white" /></a>
+                  <a href="https://www.linkedin.com/in/m-aftab-akram-3a297b407" target="_blank" rel="noopener noreferrer" aria-label="Muhammad Aftab Akram on LinkedIn" className="w-10 h-10 rounded-xl flex items-center justify-center bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 transition hover:scale-105"><Linkedin size={18} className="text-[#0A66C2]" /></a>
+                </div>
               </div>
             </div>
 
@@ -125,8 +131,8 @@ export default function ContactSection() {
               <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
               <h3 className="text-xl sm:text-2xl font-bold flex items-center gap-3 font-display text-gray-900 dark:text-white"><Clock className="text-blue-500 dark:text-blue-400" size={24} /> Business Hours</h3>
               <div className="space-y-3 text-gray-600 dark:text-gray-300 text-lg">
-                <p className="flex justify-between border-b border-gray-200 dark:border-white/5 pb-2"><span>Mon - Fri</span> <span className="font-medium text-gray-900 dark:text-white">9:00 AM – 6:00 PM</span></p>
-                <p className="flex justify-between border-b border-gray-200 dark:border-white/5 pb-2"><span>Sat</span> <span className="font-medium text-gray-900 dark:text-white">10:00 AM – 4:00 PM</span></p>
+                <p className="flex justify-between border-b border-gray-200 dark:border-white/5 pb-2"><span>Mon - Fri</span> <span className="font-medium text-gray-900 dark:text-white">9:00 AM – 6:00 PM PKT (UTC+5)</span></p>
+                <p className="flex justify-between border-b border-gray-200 dark:border-white/5 pb-2"><span>Sat</span> <span className="font-medium text-gray-900 dark:text-white">10:00 AM – 4:00 PM PKT (UTC+5)</span></p>
                 <p className="flex justify-between pb-2"><span>Sun</span> <span className="font-medium text-red-500 dark:text-gray-500">Closed</span></p>
               </div>
             </div>
@@ -187,7 +193,7 @@ export default function ContactSection() {
                           <option>Shopify Store Development</option>
                         </optgroup>
                         <optgroup label="Creative Design Services">
-                          <option>Graphic Designing</option>
+                          <option>Graphic Design</option>
                           <option>UI/UX Design</option>
                         </optgroup>
                         <optgroup label="Marketing & Growth">

@@ -92,8 +92,8 @@ export default function BlogHome() {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
               </div>
               
-              <div className="w-full md:w-2/3 overflow-x-auto no-scrollbar">
-                <div className="flex gap-2 sm:gap-2.5 pb-2">
+              <div className="w-full md:w-2/3">
+                <div className="flex flex-wrap gap-2 sm:gap-2.5 pb-2">
                   <button 
                     onClick={() => setSelectedCategory(null)}
                     className={`px-4 sm:px-5 py-2.5 rounded-xl whitespace-nowrap text-xs sm:text-sm font-bold transition-all shadow-sm ${
