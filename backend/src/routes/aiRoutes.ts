@@ -11,15 +11,31 @@ export const aiRouter = Router();
  */
 aiRouter.post('/chat', async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { prompt, history, context, apiKey } = req.body;
-    const clientKey = (apiKey || req.headers['x-gemini-key'] || '').toString().trim();
+    // Accept both the current { prompt, history } contract and the older
+    // { message, conversationHistory } shape the widget previously sent.
+    const prompt = req.body?.prompt ?? req.body?.message;
+    const rawHistory = req.body?.history ?? req.body?.conversationHistory ?? [];
+    const context = typeof req.body?.context === 'string' ? req.body.context.slice(0, 1000) : undefined;
 
-    if (!prompt || typeof prompt !== 'string') {
-      return res.status(400).json({ success: false, error: 'Prompt is required.' });
+    if (!prompt || typeof prompt !== 'string' || !prompt.trim()) {
+      return res.status(400).json({ success: false, error: 'Please type a question first.' });
+    }
+    if (prompt.length > 2000) {
+      return res.status(400).json({ success: false, error: 'That message is too long. Please keep it under 2000 characters.' });
     }
 
-    const reply = await GeminiService.chat(prompt, history || [], context, clientKey);
-    return res.json({ success: true, response: reply });
+    const history = (Array.isArray(rawHistory) ? rawHistory : [])
+      .slice(-8)
+      .map((m: any) => ({
+        role: (m?.role === 'assistant' || m?.role === 'model' ? 'assistant' : 'user') as 'user' | 'assistant',
+        content: String(m?.content ?? m?.parts?.[0]?.text ?? '').slice(0, 2000),
+      }))
+      .filter((m: any) => m.content.trim().length > 0);
+
+    // The AI key lives only in backend env (GEMINI_API_KEY); client-supplied
+    // keys are intentionally not accepted.
+    const reply = await GeminiService.chat(prompt.trim(), history, context);
+    return res.json({ success: true, response: reply, reply });
   } catch (error) {
     next(error);
   }

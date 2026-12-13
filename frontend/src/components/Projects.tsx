@@ -199,7 +199,7 @@ export default function Projects({ limit, showExploreLink }: ProjectsProps) {
                   )}
 
                   <div className="mt-auto pt-3.5 sm:pt-4 border-t border-gray-200 dark:border-white/10 flex items-center gap-2 sm:gap-3">
-                    {project.liveUrl ? (
+                    {project.liveUrl && project.liveUrl.trim() !== '' && project.liveUrl.trim() !== '#' ? (
                       <a
                         href={project.liveUrl}
                         target="_blank"

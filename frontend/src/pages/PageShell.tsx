@@ -24,7 +24,16 @@ export default function PageShell({ title, description, children }: PageShellPro
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href={window.location.href} />
+        <link rel="canonical" href={`https://www.creativestackagency.dev${window.location.pathname}`} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Creative Stack Agency" />
+        <meta property="og:url" content={`https://www.creativestackagency.dev${window.location.pathname}`} />
+        <meta property="og:image" content="https://www.creativestackagency.dev/logo.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
       </Helmet>
       
       <div className="relative z-10">

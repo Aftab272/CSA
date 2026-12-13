@@ -54,21 +54,21 @@ const defaultFooterData: FooterData = {
     { id: '4', label: 'Education', url: '/projects' },
   ],
   legalLinks: [
-    { id: '1', label: 'Privacy Policy', url: '#privacy' },
-    { id: '2', label: 'Terms of Service', url: '#terms' },
-    { id: '3', label: 'Cookie Policy', url: '#cookie' },
+    { id: '1', label: 'Privacy Policy', url: '/privacy-policy' },
+    { id: '2', label: 'Terms of Service', url: '/terms-and-conditions' },
+    { id: '3', label: 'Cookie Policy', url: '/cookie-policy' },
   ],
   contactInfo: {
     email: 'creativestackagency513@gmail.com',
     phone: '+92 (300) 000-0000',
-    address: '123 Innovation Drive, Tech City, TC 10010',
-    hours: 'Mon - Fri: 9:00 AM - 6:00 PM',
+    address: 'Pakistan & Global Remote',
+    hours: 'Mon - Fri: 9:00 AM - 6:00 PM PKT (UTC+5), Sat: 10:00 AM - 4:00 PM PKT (UTC+5)',
   },
   socialLinks: [
     { id: '1', platform: 'Facebook', url: 'https://facebook.com/creativestackagency', enabled: true, iconName: 'facebook' },
-    { id: '2', platform: 'Instagram', url: 'https://instagram.com/creativestackagency', enabled: true, iconName: 'instagram' },
-    { id: '3', platform: 'LinkedIn', url: 'https://linkedin.com/company/creativestackagency', enabled: true, iconName: 'linkedin' },
-    { id: '4', platform: 'GitHub', url: 'https://github.com/Aftab272', enabled: true, iconName: 'github' },
+    { id: '2', platform: 'Instagram', url: 'https://instagram.com/creativestackagency_', enabled: true, iconName: 'instagram' },
+    { id: '3', platform: 'LinkedIn', url: 'https://linkedin.com/company/creativestack-agency', enabled: true, iconName: 'linkedin' },
+    { id: '4', platform: 'GitHub', url: 'https://github.com/creativestackagency', enabled: true, iconName: 'github' },
     { id: '5', platform: 'WhatsApp', url: 'https://wa.me/923027434569', enabled: true, iconName: 'whatsapp' },
   ],
   copyrightText: '© {year} Creative Stack Agency. All Rights Reserved.',
@@ -90,7 +90,7 @@ type SeoData = {
 
 const defaultSeoData: SeoData = {
   siteTitle: 'Creative Stack Agency | Modern Digital Solutions',
-  metaDescription: 'Creative Stack Agency delivers next-generation web & mobile engineering, premium brand aesthetics, customized AI automations, and elite tech training globally.',
+  metaDescription: 'Creative Stack Agency is a 14-member Pakistan-based team building websites, web apps, Shopify and WordPress stores, UI/UX, SEO and digital marketing for clients worldwide.',
   metaKeywords: 'web development, software engineering, digital marketing, AI automation, branding, UI/UX design, mobile apps'
 };
 

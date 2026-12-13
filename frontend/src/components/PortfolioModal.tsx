@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { X, ExternalLink, Mail, Linkedin, Globe, Crown } from 'lucide-react';
+import { X, ExternalLink, Mail, Linkedin, Globe } from 'lucide-react';
 import { SiGithub, SiWhatsapp } from '@icons-pack/react-simple-icons';
 import type { TeamMemberContent } from '../types/content';
 
@@ -18,12 +18,16 @@ const getOptimizedTeamImage = (url?: string): string => {
 };
 
 export default function PortfolioModal({ member, onClose }: PortfolioModalProps) {
-  const isLeader = Boolean(
-    member.position?.toLowerCase().includes('lead') ||
-    member.role?.toLowerCase().includes('lead') ||
-    member.position?.toLowerCase().includes('founder') ||
-    member.name?.toLowerCase().includes('sami')
-  );
+  const memberName = (member.name || '').toLowerCase();
+  const badgeLabel = memberName.includes('aftab')
+    ? 'FOUNDER & CEO'
+    : memberName.includes('maryam')
+      ? 'CO-FOUNDER'
+      : memberName.includes('waseem')
+        ? 'AGENCY MANAGER'
+        : (member.position?.toLowerCase().includes('lead') || member.role?.toLowerCase().includes('lead'))
+          ? 'TEAM LEAD'
+          : 'CORE TEAM MEMBER';
 
   const quoteText = member.testimonial || member.intro || 'Committed to engineering cutting-edge digital experiences, modern system architecture, and client excellence.';
 
@@ -76,22 +80,17 @@ export default function PortfolioModal({ member, onClose }: PortfolioModalProps)
             </div>
           </div>
 
-          {/* Right Column: Member Details, Crown, Role, Quote & Action Buttons */}
+          {/* Right Column: Member Details, Role, Quote & Action Buttons */}
           <div className="flex-1 flex flex-col justify-between w-full pt-1">
             {/* Tag / Category */}
             <div className="flex items-center gap-2 mb-2">
               <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.25em] text-blue-600 dark:text-blue-400">
-                {isLeader ? 'TEAM LEADER' : 'CORE TEAM MEMBER'}
+                {badgeLabel}
               </span>
             </div>
 
-            {/* Name + Crown */}
+            {/* Name */}
             <div className="flex items-center gap-2.5 mb-1.5 flex-wrap">
-              {isLeader && (
-                <span className="text-2xl sm:text-3xl select-none animate-pulse" title="Team Leader">
-                  👑
-                </span>
-              )}
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-display tracking-tight text-gray-900 dark:text-white">
                 {member.name}
               </h2>

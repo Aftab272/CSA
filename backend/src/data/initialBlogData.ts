@@ -134,7 +134,7 @@ export const initialPosts: BlogPost[] = [
     content: `
       <h2>Introduction: Navigating Modern Web Engineering</h2>
       <p>Entering the software development landscape in 2026 can feel overwhelming. With hundreds of frameworks, cloud providers, and AI tooling emerging weekly, the biggest challenge aspiring engineers face is not finding information—it is filtering out noise and following a clear, coherent roadmap.</p>
-      <p>Over the past five years leading engineering projects at Creative Stack Agency, our team has interviewed and onboarded dozens of developers. The engineers who succeed consistently are those who master fundamental problem-solving, clean code architecture, and practical full-stack deployment rather than chasing every fleeting micro-framework.</p>
+      <p>Leading engineering projects at Creative Stack Agency, our team has interviewed and onboarded developers. The engineers who succeed consistently are those who master fundamental problem-solving, clean code architecture, and practical full-stack deployment rather than chasing every fleeting micro-framework.</p>
       
       <h2>Phase 1: The Core Foundation (HTML5, Semantic UI, & Modern CSS)</h2>
       <p>Before jumping into React or cloud databases, you must develop an instinctive understanding of how the browser renders documents. The core fundamentals you must master include:</p>

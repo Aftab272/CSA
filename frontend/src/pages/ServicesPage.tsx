@@ -57,7 +57,7 @@ export default function ServicesPage() {
             { step: '01', title: 'Discovery & Scope', desc: 'Deep dive into your product requirements, user personas, and KPIs.' },
             { step: '02', title: 'UI/UX & Prototype', desc: 'Wireframing, interactive Figma designs, and design system creation.' },
             { step: '03', title: 'Agile Engineering', desc: 'Clean, performant, and secure code built with modern web/mobile stacks.' },
-            { step: '04', title: 'Launch & Optimize', desc: 'Zero-downtime deployment, SEO optimization, and 24/7 reliability.' },
+            { step: '04', title: 'Launch & Optimize', desc: 'Smooth deployment, SEO optimization, and ongoing support.' },
           ].map((item, idx) => (
             <div key={idx} className="bg-white dark:bg-secondary/40 backdrop-blur-xl border border-gray-200 dark:border-white/5 p-6 rounded-2xl relative group hover:border-blue-500/30 transition-all shadow-sm">
               <span className="text-4xl font-black text-blue-500/20 group-hover:text-blue-500/40 transition-colors font-display block mb-3">{item.step}</span>

@@ -125,8 +125,8 @@ export default function ContactSection() {
               <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
               <h3 className="text-xl sm:text-2xl font-bold flex items-center gap-3 font-display text-gray-900 dark:text-white"><Clock className="text-blue-500 dark:text-blue-400" size={24} /> Business Hours</h3>
               <div className="space-y-3 text-gray-600 dark:text-gray-300 text-lg">
-                <p className="flex justify-between border-b border-gray-200 dark:border-white/5 pb-2"><span>Mon - Fri</span> <span className="font-medium text-gray-900 dark:text-white">9:00 AM – 6:00 PM</span></p>
-                <p className="flex justify-between border-b border-gray-200 dark:border-white/5 pb-2"><span>Sat</span> <span className="font-medium text-gray-900 dark:text-white">10:00 AM – 4:00 PM</span></p>
+                <p className="flex justify-between border-b border-gray-200 dark:border-white/5 pb-2"><span>Mon - Fri</span> <span className="font-medium text-gray-900 dark:text-white">9:00 AM – 6:00 PM PKT (UTC+5)</span></p>
+                <p className="flex justify-between border-b border-gray-200 dark:border-white/5 pb-2"><span>Sat</span> <span className="font-medium text-gray-900 dark:text-white">10:00 AM – 4:00 PM PKT (UTC+5)</span></p>
                 <p className="flex justify-between pb-2"><span>Sun</span> <span className="font-medium text-red-500 dark:text-gray-500">Closed</span></p>
               </div>
             </div>
@@ -187,7 +187,7 @@ export default function ContactSection() {
                           <option>Shopify Store Development</option>
                         </optgroup>
                         <optgroup label="Creative Design Services">
-                          <option>Graphic Designing</option>
+                          <option>Graphic Design</option>
                           <option>UI/UX Design</option>
                         </optgroup>
                         <optgroup label="Marketing & Growth">

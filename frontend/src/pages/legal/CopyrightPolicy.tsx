@@ -44,7 +44,7 @@ const CopyrightPolicy: React.FC = () => {
         <p>
           For copyright inquiries, please contact:
           <br />
-          <strong>Email:</strong> copyright@creativestack.agency
+          <strong>Email:</strong> creativestackagency513@gmail.com
         </p>
       </section>
     </LegalLayout>

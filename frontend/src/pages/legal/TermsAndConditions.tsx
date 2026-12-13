@@ -51,7 +51,7 @@ const TermsAndConditions: React.FC = () => {
         <p>
           In order to resolve a complaint regarding the website or to receive further information regarding use of the website, please contact us at:
           <br />
-          <strong>Email:</strong> legal@creativestack.agency
+          <strong>Email:</strong> creativestackagency513@gmail.com
         </p>
       </section>
     </LegalLayout>

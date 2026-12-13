@@ -35,7 +35,7 @@ const RefundPolicy: React.FC = () => {
       <section>
         <h2>5. Requesting a Refund</h2>
         <p>
-          To request a refund or discuss a billing issue, please email our support team at billing@creativestack.agency with your order details and the reason for your request.
+          To request a refund or discuss a billing issue, please email our support team at creativestackagency513@gmail.com with your order details and the reason for your request.
         </p>
       </section>
 

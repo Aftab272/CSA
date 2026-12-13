@@ -13,11 +13,11 @@ const values = [
   { icon: Users, title: 'Collaboration', desc: 'Your vision, our expertise, working as one.' },
 ];
 
-const certifications = [
-  'Google Cloud Partner',
-  'Meta Certified Company',
-  'HubSpot Agency Partner',
-  'AWS Certified Solutions Architect',
+const capabilities = [
+  'Full-Stack Web Development',
+  'Shopify & WordPress Stores',
+  'UI/UX Design',
+  'SEO & Digital Marketing',
 ];
 
 export default function AboutPage() {
@@ -26,7 +26,9 @@ export default function AboutPage() {
       <Helmet>
         <title>About Us | Creative Stack Agency</title>
         <meta name="description" content="Learn about Creative Stack Agency's history, vision, mission, and the team behind our digital success." />
-        <link rel="canonical" href={window.location.href} />
+        <link rel="canonical" href="https://www.creativestackagency.dev/about" />
+        <meta property="og:url" content="https://www.creativestackagency.dev/about" />
+        <meta property="og:site_name" content="Creative Stack Agency" />
         {/* Open Graph Tags */}
         <meta property="og:title" content="About Us | Creative Stack Agency" />
         <meta property="og:description" content="Discover our journey and values." />
@@ -41,16 +43,15 @@ export default function AboutPage() {
           {/* Hero Section */}
           <section className="text-center space-y-6">
             <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               className="text-3xl sm:text-5xl md:text-7xl font-extrabold font-display leading-tight text-gray-900 dark:text-white"
             >
               Our Story of <span className="text-blue-600 dark:text-accent italic">Innovation</span>
             </motion.h1>
             <motion.p 
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
               className="text-base sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed"
             >
               Creative Stack Agency was born from a simple idea: that technology and creativity shouldn't just coexist—they should amplify each other.
@@ -66,7 +67,7 @@ export default function AboutPage() {
                   Founded in 2025, Creative Stack Agency started as a small team of passionate developers and designers in a shared workspace. Our goal was to provide high-quality digital solutions that were often out of reach for small to mid-sized businesses.
                 </p>
                 <p>
-                  Within just a few years, we've grown into a full-service agency, serving clients across the globe and delivering hundreds of successful projects ranging from simple portfolios to complex enterprise-level applications.
+                  Since then we have grown into a 14-member full-service team serving clients in Pakistan and remotely worldwide, from business websites and online stores to custom web applications.
                 </p>
               </div>
             </div>
@@ -127,10 +128,10 @@ export default function AboutPage() {
           {/* Certifications */}
           <section className="bg-gray-50 dark:bg-secondary border border-gray-200 dark:border-white/10 rounded-3xl p-6 sm:p-10 lg:p-12 text-center space-y-8 sm:space-y-10 shadow-sm">
             <h2 className="text-2xl sm:text-3xl font-bold font-display flex items-center justify-center gap-3 text-gray-900 dark:text-white">
-              <Award className="text-blue-600 dark:text-accent" /> Our Certifications
+              <Award className="text-blue-600 dark:text-accent" /> What We Do
             </h2>
             <div className="flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-8">
-              {certifications.map((cert, i) => (
+              {capabilities.map((cert, i) => (
                 <div key={i} className="px-6 py-3.5 bg-white dark:bg-primary rounded-xl font-bold border border-gray-200 dark:border-white/10 shadow-sm text-gray-800 dark:text-gray-200 text-sm sm:text-base">
                   {cert}
                 </div>
@@ -158,9 +159,9 @@ export default function AboutPage() {
               <ul className="space-y-6">
                 {[
                   { title: 'Result Driven', desc: 'We focus on KPIs and outcomes that matter to your business.' },
-                  { title: 'Expert Team', desc: 'Certified professionals with years of industry experience.' },
+                  { title: 'Expert Team', desc: 'A 14-member team of developers, designers and digital specialists.' },
                   { title: 'Modern Stack', desc: 'We use the latest technologies like React, Node, and AI.' },
-                  { title: 'Support', desc: '24/7 support and dedicated account managers for every project.' },
+                  { title: 'Support', desc: 'Clear communication and support during business hours (PKT, UTC+5).' },
                 ].map((item, i) => (
                   <li key={i} className="flex gap-4">
                     <div className="w-5 h-5 bg-blue-600 dark:bg-accent rounded-full flex-shrink-0 mt-1.5" />

@@ -11,31 +11,56 @@ interface MemberCardProps {
   onSelect: (member: TeamMemberContent) => void;
 }
 
-// Helper to determine leadership weight so Team Leads & Founders are sorted to the top
+// Leadership order: Founder & CEO first, then Co-Founder, then Agency Manager.
 const getLeaderWeight = (m: TeamMemberContent): number => {
   const name = (m.name || '').toLowerCase();
   const pos = (m.position || '').toLowerCase();
   const role = (m.role || '').toLowerCase();
 
-  // Primary Team Lead / Client Manager
+  if (name.includes('aftab')) return 30;
+  if (name.includes('maryam') || pos.includes('co-founder') || role.includes('co-founder')) return 20;
+  if (name.includes('waseem') || pos.includes('agency manager') || role.includes('agency manager')) return 15;
+  if (pos.includes('founder') || role.includes('founder')) return 12;
   if (name.includes('sami') || pos.includes('team lead') || role.includes('team lead')) return 10;
-  // Founders
-  if (name.includes('aftab') || pos.includes('founder') || role.includes('founder')) return 9;
-  if (name.includes('maryam') || pos.includes('co-founder') || role.includes('co-founder')) return 8;
-  // Other Leads
   if (pos.includes('lead') || role.includes('lead') || pos.includes('head') || role.includes('head')) return 7;
   return 0;
 };
 
 const getLeaderBadgeLabel = (m: TeamMemberContent): string => {
+  const name = (m.name || '').toLowerCase();
   const pos = (m.position || '').toLowerCase();
   const role = (m.role || '').toLowerCase();
 
-  if (pos.includes('co-founder') || role.includes('co-founder')) return 'Co-Founder';
+  if (name.includes('aftab')) return 'Founder & CEO';
+  if (name.includes('maryam') || pos.includes('co-founder') || role.includes('co-founder')) return 'Co-Founder';
+  if (name.includes('waseem') || pos.includes('agency manager') || role.includes('agency manager')) return 'Agency Manager';
   if (pos.includes('founder') || role.includes('founder')) return 'Founder';
   if (pos.includes('team lead') || role.includes('team lead')) return 'Team Lead';
   if (pos.includes('lead') || role.includes('lead')) return 'Team Lead';
-  return 'Team Lead';
+  return '';
+};
+
+// Normalize leadership titles/links so card, subtitle and modal stay consistent
+// regardless of how the record was entered in the admin panel / database.
+const normalizeMember = (m: TeamMemberContent): TeamMemberContent => {
+  const name = (m.name || '').toLowerCase();
+  if (name.includes('aftab')) {
+    return {
+      ...m,
+      name: 'Muhammad Aftab Akram',
+      position: 'Founder & CEO',
+      role: 'Founder & CEO',
+      badge: 'Founder & CEO',
+      social: { ...(m.social || {}), github: 'https://github.com/Aftab272' },
+    };
+  }
+  if (name.includes('maryam')) {
+    return { ...m, role: 'Co-Founder', badge: 'Co-Founder' };
+  }
+  if (name.includes('waseem')) {
+    return { ...m, role: 'Agency Manager', badge: 'Agency Manager' };
+  }
+  return m;
 };
 
 const getOptimizedTeamImage = (url?: string): string => {
@@ -48,10 +73,8 @@ const getOptimizedTeamImage = (url?: string): string => {
 
 const MemberCard: React.FC<MemberCardProps> = ({ member, onSelect }) => {
   const leaderWeight = getLeaderWeight(member);
-  const isLeader = leaderWeight > 0;
-  const customBadge = member.badge || member.social?.badge;
-  const badgeLabel = customBadge || getLeaderBadgeLabel(member);
-  const showBadge = Boolean(customBadge || isLeader);
+  const badgeLabel = getLeaderBadgeLabel(member);
+  const showBadge = Boolean(badgeLabel && leaderWeight >= 7);
 
   return (
     <motion.div
@@ -77,7 +100,6 @@ const MemberCard: React.FC<MemberCardProps> = ({ member, onSelect }) => {
       {/* Floating Card Badge on Photo (e.g. Co-Founder, Founder, Team Lead) */}
       {showBadge && (
         <div className="absolute top-3.5 left-3.5 z-20 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-amber-400/50 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.6)]">
-          <span className="select-none">👑</span>
           <span className="tracking-wide uppercase text-[10px] sm:text-[11px]">{badgeLabel}</span>
         </div>
       )}
@@ -90,13 +112,8 @@ const MemberCard: React.FC<MemberCardProps> = ({ member, onSelect }) => {
 
       {/* 5. Bottom Overlay Info (100% Crisp White text with text-shadow in both Light & Dark mode) */}
       <div className="team-overlay absolute bottom-0 left-0 right-0 p-5 sm:p-6 z-10 flex flex-col justify-end text-white pointer-events-none">
-        {/* Crown & Name Header */}
+        {/* Name Header */}
         <div className="flex items-center gap-2 mb-1">
-          {showBadge && (
-            <span className="text-xl sm:text-2xl select-none" title={badgeLabel}>
-              👑
-            </span>
-          )}
           <h3
             className="team-card-name text-lg sm:text-xl font-bold font-display tracking-tight transition-colors drop-shadow-md"
             style={{ color: '#ffffff' }}
@@ -128,7 +145,7 @@ export default function Team() {
     setFetchError(null);
     try {
       const data = await fetchPublicTeam();
-      setTeamMembers((data || []) as TeamMemberContent[]);
+      setTeamMembers(((data || []) as TeamMemberContent[]).map(normalizeMember));
     } catch (error: any) {
       setTeamMembers([]);
       setFetchError(error?.message || 'Cannot fetch team members from server.');
@@ -141,15 +158,23 @@ export default function Team() {
     void loadTeam();
   }, []);
 
-  // Sort Team Members by admin defined order (1, 2, 3...) then leadership weight
+  // Founder & CEO, Co-Founder and Agency Manager always lead; the rest follow
+  // the admin-defined order (1, 2, 3...), then leadership weight.
   const sortedTeam = useMemo(() => {
     return [...teamMembers].sort((a, b) => {
+      const weightA = getLeaderWeight(a);
+      const weightB = getLeaderWeight(b);
+      const aIsTopLeadership = weightA >= 15;
+      const bIsTopLeadership = weightB >= 15;
+      if (aIsTopLeadership && bIsTopLeadership) return weightB - weightA;
+      if (aIsTopLeadership) return -1;
+      if (bIsTopLeadership) return 1;
       const orderA = a.order !== undefined ? Number(a.order) : (a.social?.order !== undefined ? Number(a.social.order) : 999);
       const orderB = b.order !== undefined ? Number(b.order) : (b.social?.order !== undefined ? Number(b.social.order) : 999);
       if (orderA !== orderB) {
         return orderA - orderB;
       }
-      return getLeaderWeight(b) - getLeaderWeight(a);
+      return weightB - weightA;
     });
   }, [teamMembers]);
 
@@ -172,9 +197,9 @@ export default function Team() {
             <Sparkles size={14} />
             <span>The Minds Behind Creative Stack Agency</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight text-gray-900 dark:text-white">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight text-gray-900 dark:text-white">
             Meet The Experts
-          </h2>
+          </h1>
           <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-3 max-w-2xl mx-auto leading-relaxed">
             Architects, full-stack engineers, and digital specialists engineering scalable software and intelligent client solutions.
           </p>

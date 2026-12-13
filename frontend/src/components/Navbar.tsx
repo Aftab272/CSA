@@ -54,7 +54,10 @@ export default function Navbar() {
           <Link to="/" className="flex items-center gap-3.5 hover:opacity-90 transition duration-300">
             <img 
               src={currentLogo} 
-              alt="Creative Stack Agency Logo" 
+              alt="Creative Stack Agency Logo"
+              width={64}
+              height={64}
+              decoding="async" 
               className="h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 object-contain transition-transform duration-300 hover:scale-105" 
             />
             <div className="flex flex-col">

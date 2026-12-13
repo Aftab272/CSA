@@ -102,7 +102,7 @@ export default function Footer() {
         <div className="absolute top-1/4 left-10 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen hidden dark:block" />
         <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen hidden dark:block" />
 
-        <div className="max-w-7xl mx-auto px-6 md:px-8 py-16 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 md:px-8 pt-16 pb-28 sm:pb-16 relative z-10">
           
           {/* Modern Sleek Agency Footer Layout (Borderless, Unified Columns) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-10">
@@ -218,11 +218,13 @@ export default function Footer() {
                 </h4>
                 <ul className="space-y-2.5 text-xs sm:text-sm">
                   {footerData.services.map((service) => (
-                    <li 
-                      key={service.id}
-                      className="text-gray-600 dark:text-gray-400 cursor-default select-text"
-                    >
-                      {service.label}
+                    <li key={service.id}>
+                      <Link
+                        to={service.url && service.url.startsWith('/') ? service.url : '/services'}
+                        className="text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-accent transition-all duration-200 inline-block hover:translate-x-1"
+                      >
+                        {service.label}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -278,14 +280,9 @@ export default function Footer() {
               <ul className="space-y-3 text-xs">
                 <li className="flex items-start gap-2.5">
                   <MapPin className="shrink-0 text-blue-600 dark:text-accent mt-0.5" size={15} />
-                  <a 
-                    href="https://maps.google.com/?q=123+Agency+Way+New+York+NY" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="hover:text-blue-600 dark:hover:text-accent transition text-gray-600 dark:text-gray-400 leading-snug"
-                  >
-                    123 Agency Way, New York, NY
-                  </a>
+                  <span className="text-gray-600 dark:text-gray-400 leading-snug">
+                    Pakistan &amp; Global Remote
+                  </span>
                 </li>
 
                 <li className="flex items-start gap-2.5">
@@ -325,7 +322,7 @@ export default function Footer() {
                 <li className="flex items-start gap-2.5 pt-1 text-gray-500 dark:text-gray-400">
                   <Clock className="shrink-0 text-blue-600 dark:text-accent mt-0.5" size={15} />
                   <div>
-                    <span className="font-semibold text-gray-700 dark:text-gray-300">Mon - Fri:</span> 9:00am – 6:00pm
+                    <span className="font-semibold text-gray-700 dark:text-gray-300">Mon - Fri:</span> 9:00am – 6:00pm PKT (UTC+5)<br /><span className="font-semibold text-gray-700 dark:text-gray-300">Sat:</span> 10:00am – 4:00pm PKT (UTC+5)
                   </div>
                 </li>
               </ul>
@@ -363,14 +360,7 @@ export default function Footer() {
                 {doc.name}
               </Link>
             ))}
-            <Link
-              to="/admin"
-              className="text-gray-400 hover:text-blue-600 dark:hover:text-accent transition-colors duration-200 inline-flex items-center gap-1 opacity-75 hover:opacity-100"
-              title="Staff & Management Portal"
-            >
-              <Lock size={11} />
-              <span>Admin</span>
-            </Link>
+
           </div>
 
         </div>
@@ -429,7 +419,7 @@ export default function Footer() {
                     <h4 className="text-white font-bold text-base mt-6">4. Data Retention and Security Measures</h4>
                     <p>Creative Stack Agency adheres to the highest industry standards for data protection and cybersecurity. We utilize enterprise-grade encryption algorithms, including AES-256 and SSL/TLS protocols, to ensure that all data transmitted between your browser and our servers remains secure and impenetrable by unauthorized entities. Our cloud infrastructure is built on highly resilient and redundant architecture, guaranteeing maximum uptime and reliability while safeguarding your information against potential breaches. We strictly comply with global data protection regulations, including the GDPR (General Data Protection Regulation) and CCPA (California Consumer Privacy Act). By implementing rigorous access controls, multi-factor authentication for administrative accounts, and continuous vulnerability scanning, we maintain a secure environment for all user data. Data is retained only for as long as necessary to fulfill the purposes outlined in this Privacy Policy, after which it is securely deleted or anonymized. We also conduct regular privacy impact assessments and employee training to foster a culture of privacy awareness throughout our organization.</p>
                     <h4 className="text-white font-bold text-base mt-6">5. Your Privacy Rights</h4>
-                    <p>Depending on your jurisdiction, you possess specific rights regarding your personal information. These rights may include the right to access the personal data we hold about you, the right to request the correction of inaccurate or incomplete data, and the right to request the deletion of your personal information. You also have the right to object to the processing of your data for direct marketing purposes and the right to data portability, allowing you to obtain a copy of your data in a structured, machine-readable format. To exercise any of these rights, please contact our Data Protection Officer at privacy@creativestackagency.dev. We are committed to responding to all legitimate requests promptly and transparently, without any discrimination. Furthermore, you have the right to withdraw your consent at any time, where we rely on consent to process your personal data, although this will not affect the lawfulness of processing based on consent before its withdrawal.</p>
+                    <p>Depending on your jurisdiction, you possess specific rights regarding your personal information. These rights may include the right to access the personal data we hold about you, the right to request the correction of inaccurate or incomplete data, and the right to request the deletion of your personal information. You also have the right to object to the processing of your data for direct marketing purposes and the right to data portability, allowing you to obtain a copy of your data in a structured, machine-readable format. To exercise any of these rights, please contact our Data Protection Officer at creativestackagency513@gmail.com. We are committed to responding to all legitimate requests promptly and transparently, without any discrimination. Furthermore, you have the right to withdraw your consent at any time, where we rely on consent to process your personal data, although this will not affect the lawfulness of processing based on consent before its withdrawal.</p>
                     <h4 className="text-white font-bold text-base mt-6">6. Google AdSense &amp; Advertising Cookies</h4>
                     <p>We work with third-party vendors including Google to serve advertisements when you visit our website. Google uses cookies, including the DoubleClick DART cookie, to serve ads based on prior visits to our site or other websites on the internet. You can opt out of personalized ads by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline">Google Ads Settings</a> or <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer" className="text-blue-400 underline">www.aboutads.info</a>.</p>
                   </>
@@ -489,7 +479,7 @@ export default function Footer() {
                       <li><strong>Cancellation before Cohort Starts:</strong> Full tuition refund up to 7 days prior to course launch.</li>
                       <li><strong>Mid-course withdrawals:</strong> Refundable on a pro-rata basis if requested within the first 48 hours of instruction. No refunds thereafter.</li>
                     </ul>
-                    <p>Please send all clear refund inquiries with verified receipts to <a href="mailto:info@creativestack.agency" className="text-accent underline font-mono">info@creativestack.agency</a>.</p>
+                    <p>Please send all clear refund inquiries with verified receipts to <a href="mailto:creativestackagency513@gmail.com" className="text-accent underline font-mono">creativestackagency513@gmail.com</a>.</p>
                   </>
                 )}
               </div>
