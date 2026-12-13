@@ -30,6 +30,15 @@ export class GeminiService {
       `
 🌐 **Contact form:** www.creativestackagency.dev/contact`;
 
+    // Team4Stack partner link
+    if (q.match(/team ?4 ?stack/)) {
+      return (
+        `### 🔗 Team4Stack\n\n` +
+        `Team4Stack is our MERN stack development team for web applications, training and client projects.\n\n` +
+        `🌐 **Website:** https://www.team4stack.dev` + contactCta
+      );
+    }
+
 // Official social links
     if (q.match(/\b(instagram|facebook|tiktok|tik tok|linkedin|social|follow)\b/)) {
       return (

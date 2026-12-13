@@ -340,7 +340,7 @@ export default function Footer() {
             </span>
             <span className="hidden sm:inline text-gray-300 dark:text-gray-700">•</span>
             <span className="font-medium text-gray-600 dark:text-gray-300 flex items-center gap-1">
-              Powered by <span className="font-bold text-blue-600 dark:text-accent">Team4Stack</span>
+              Powered by <a href="https://www.team4stack.dev" target="_blank" rel="noopener noreferrer" className="font-bold text-blue-600 dark:text-accent hover:underline">Team4Stack</a>
             </span>
           </div>
 
