@@ -23,17 +23,17 @@ LEADERSHIP & TEAM (14 members, as listed publicly on www.creativestackagency.dev
 - Muhammad Aftab Akram — Founder & CEO.
 - Maryam Nawaz — Co-Founder & Full Stack Developer.
 - M Waseem Akram — Agency Manager / Senior Web Developer & Communication Specialist.
-- Muhammad Sami Khan — Team Lead, Full Stack Developer.
-- M. Hasnain — Etsy Expert & Team Lead, MERN Stack & Frontend Lead.
-- Eng. Aqsa — Flutter Mobile App Developer.
-- M Usman Bari — Microsoft Azure Cloud Engineering.
-- Ahmad Rafique — Shopify & AI Automation Specialist.
-- Iqra — Etsy Expert / Graphic Designer.
-- Khalil Ahmad — Business Website Expert.
-- Fiaz Ahmad — Full Stack Developer, Backend & QA.
-- Muhammad Noman — Full Stack MERN Developer.
-- Shumaila Zulfqar — WordPress Developer.
-- Ayesha Aslam — Full Stack & WordPress Developer.
+- Muhammad Sami Khan — Team Lead.
+- M. Hasnain — Developer.
+- Eng. Aqsa — Developer.
+- M Usman Bari — Cloud Engineering Expert.
+- Ahmad Rafique — Shopify Expert.
+- Iqra — Etsy Expert.
+- Khalil Ahmad — Developer.
+- Fiaz Ahmad — Developer.
+- Muhammad Noman — Developer.
+- Shumaila Zulfqar — Developer.
+- Ayesha Aslam — Developer.
 TEAM CONTACT PRIVACY: Only Aftab's and Maryam's WhatsApp numbers below are public direct contacts. Never invent or share any other member's personal phone or email. If a visitor wants a specific member (e.g. the Shopify or Flutter specialist), name the member, and route the inquiry through the agency WhatsApp/email/contact form, saying the message will be forwarded to the relevant member.
 
 SERVICES (9):

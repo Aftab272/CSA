@@ -2,82 +2,232 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Core Pages -->
   <url>
-    <loc>https://creativestackagency.dev/</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://creativestackagency.dev/about</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/about</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://creativestackagency.dev/services</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/services</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://creativestackagency.dev/projects</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/projects</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creativestackagency.dev/team</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/team</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creativestackagency.dev/courses</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/courses</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://creativestackagency.dev/contact</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/contact</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://creativestackagency.dev/blog</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/blog</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
-
-  <!-- Legal & AdSense Compliance Pages -->
+  <!-- Blog Articles -->
   <url>
-    <loc>https://creativestackagency.dev/privacy-policy</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/blog/complete-web-development-roadmap-for-beginners-2026</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://creativestackagency.dev/terms-and-conditions</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/blog/frontend-vs-backend-development-engineering-guide</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/mastering-modern-react-nextjs-architecture</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/nodejs-express-api-security-hardening-techniques</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/technical-seo-core-web-vitals-speed-optimization</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/automated-cicd-pipelines-cloud-deployments-guide</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/modern-ui-ux-design-systems-guide</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/freelance-developer-blueprint-landing-high-ticket-clients</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/typescript-best-practices-strict-typing-generics</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/database-design-postgresql-indexing-query-tuning</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/docker-containerization-full-stack-developers-guide</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/headless-shopify-nextjs-ecommerce-architecture</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/css-architecture-tailwind-vs-css-modules</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/securing-authentication-jwts-refresh-tokens-httponly-cookies</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/wordpress-speed-optimization-caching-database-cdn</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/git-github-team-collaboration-branching-pr-reviews</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/microservices-vs-monoliths-practical-architecture-guide</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/web-accessibility-wcag-compliance-guide</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/mongodb-aggregation-pipeline-analytics-queries</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/organic-content-strategy-schema-markup-seo</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/asynchronous-javascript-deep-dive-event-loop</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/blog/mobile-first-responsive-design-container-queries</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Legal Pages -->
+  <url>
+    <loc>https://www.creativestackagency.dev/privacy-policy</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://creativestackagency.dev/cookie-policy</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/terms-and-conditions</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://creativestackagency.dev/disclaimer</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/cookie-policy</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://creativestackagency.dev/refund-policy</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://www.creativestackagency.dev/disclaimer</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/refund-policy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/cancellation-policy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/copyright-policy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.creativestackagency.dev/acceptable-use-policy</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
