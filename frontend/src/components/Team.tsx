@@ -55,12 +55,27 @@ const normalizeMember = (m: TeamMemberContent): TeamMemberContent => {
     };
   }
   if (name.includes('maryam')) {
-    return { ...m, role: 'Co-Founder', badge: 'Co-Founder' };
+    return { ...m, position: 'Co-Founder', role: 'Co-Founder', badge: 'Co-Founder' };
   }
   if (name.includes('waseem')) {
-    return { ...m, role: 'Agency Manager', badge: 'Agency Manager' };
+    return { ...m, position: 'Agency Manager', role: 'Agency Manager', badge: 'Agency Manager' };
   }
-  return m;
+  // Titles confirmed by the Founder & CEO (13 Dec 2026). Sami is Team Lead,
+  // not a founder. Named specialists keep their expert titles; every other
+  // member is listed simply as Developer.
+  const confirmedTitles: Array<[string, string]> = [
+    ['sami', 'Team Lead'],
+    ['aqsa', 'Developer'],
+    ['usman', 'Cloud Engineering Expert'],
+    ['ahmad', 'Shopify Expert'],
+    ['iqra', 'Etsy Expert'],
+  ];
+  for (const [key, title] of confirmedTitles) {
+    if (name.includes(key)) {
+      return { ...m, position: title, role: title, badge: title === 'Team Lead' ? 'Team Lead' : '' };
+    }
+  }
+  return { ...m, position: 'Developer', role: 'Developer', badge: '' };
 };
 
 const getOptimizedTeamImage = (url?: string): string => {

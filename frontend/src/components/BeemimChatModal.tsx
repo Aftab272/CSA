@@ -150,11 +150,11 @@ export default function BeemimChatModal({ isOpen, onClose }: BeemimChatModalProp
     if (/(instagram|facebook|tiktok|tik tok|linkedin|social|follow)/.test(query))
       return `Follow Creative Stack Agency:\n\n• **Facebook:** https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/\n• **Instagram:** https://www.instagram.com/creativestackagency\n• **TikTok:** https://www.tiktok.com/@creative.stack.ag\n• **LinkedIn:** https://www.linkedin.com/in/m-aftab-akram-3a297b407\n• **WhatsApp:** https://wa.me/923027434569\n• **GitHub:** https://github.com/Aftab272`;
     if (/shopify/.test(query) && /(who|expert|kon|kaun|contact|baat)/.test(query))
-      return `Our Shopify specialist is **Ahmad Rafique — Shopify & AI Automation Specialist**. Message us below and we will forward your message to him.` + cta;
+      return `Our Shopify specialist is **Ahmad Rafique — Shopify Expert**. Message us below and we will forward your message to him.` + cta;
     if (/flutter|mobile app/.test(query) && /(who|expert|kon|kaun|contact|baat)/.test(query))
-      return `Our Flutter developer is **Eng. Aqsa — Flutter Mobile App Developer**. Message us below and we will forward your message to her.` + cta;
+      return `Our Flutter developer is **Eng. Aqsa — Developer**. Message us below and we will forward your message to her.` + cta;
     if (/wordpress/.test(query) && /(who|expert|kon|kaun|contact|baat)/.test(query))
-      return `Our WordPress developers are **Shumaila Zulfqar** and **Ayesha Aslam (Full Stack & WordPress)**. Message us below and we will forward your message.` + cta;
+      return `Our WordPress developers are **Shumaila Zulfqar** and **Ayesha Aslam**, our Developers. Message us below and we will forward your message.` + cta;
     if (/maryam/.test(query) && /(baat|contact|message|whatsapp|call|talk)/.test(query))
       return `You can message **Maryam Nawaz (Co-Founder)** on her public WhatsApp: **+92 304 7556084** (https://wa.me/923047556084).`;
     if (/(team|founder|ceo|co-?founder|manager|members|kon hai|kaun hai)/.test(query))

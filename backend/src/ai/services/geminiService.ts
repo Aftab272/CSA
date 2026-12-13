@@ -45,14 +45,14 @@ export class GeminiService {
 
     // Specific specialist / member contact routing (public roster only)
     const specialists: Array<[RegExp, string]> = [
-      [/\b(shopify)\b/, 'Ahmad Rafique — Shopify & AI Automation Specialist'],
-      [/\b(wordpress)\b/, 'Shumaila Zulfqar — WordPress Developer, and Ayesha Aslam — Full Stack & WordPress Developer'],
-      [/\b(flutter|mobile app|android app|ios app)\b/, 'Eng. Aqsa — Flutter Mobile App Developer'],
-      [/\b(etsy)\b/, 'M. Hasnain — Etsy Expert & Team Lead, and Iqra — Etsy Expert / Graphic Designer'],
-      [/\b(ui\/?ux|graphic design|logo|branding)\b/, 'Iqra — Graphic Designer, with UI/UX design handled by our design team'],
-      [/\b(backend|api|database|qa|testing)\b/, 'Fiaz Ahmad — Full Stack Developer, Backend & QA'],
-      [/\b(azure|cloud|devops)\b/, 'M Usman Bari — Microsoft Azure Cloud Engineering'],
-      [/\b(business website|company website)\b/, 'Khalil Ahmad — Business Website Expert'],
+      [/\b(shopify)\b/, 'Ahmad Rafique — Shopify Expert'],
+      [/\b(wordpress)\b/, 'Shumaila Zulfqar and Ayesha Aslam — Developers'],
+      [/\b(flutter|mobile app|android app|ios app)\b/, 'Eng. Aqsa — Developer'],
+      [/\b(etsy)\b/, 'Iqra — Etsy Expert'],
+      [/\b(ui\/?ux|graphic design|logo|branding)\b/, 'our design team for UI/UX and graphic design'],
+      [/\b(backend|api|database|qa|testing)\b/, 'Fiaz Ahmad — Developer'],
+      [/\b(azure|cloud|devops)\b/, 'M Usman Bari — Cloud Engineering Expert'],
+      [/\b(business website|company website)\b/, 'our development team, led by Muhammad Sami Khan (Team Lead)'],
       [/\b(mern|full ?stack|react|next\.?js|node)\b/, 'Muhammad Sami Khan (Team Lead), Muhammad Noman, M. Hasnain and our full-stack developers'],
     ];
     if (q.match(/\b(who|expert|developer|specialist|kon|kaun|baat|contact|message)\b/)) {
@@ -91,27 +91,27 @@ export class GeminiService {
 ` +
         `• **M Waseem Akram** — Agency Manager
 ` +
-        `• **Muhammad Sami Khan** — Team Lead, Full Stack Developer
+        `• **Muhammad Sami Khan** — Team Lead
 ` +
-        `• **M. Hasnain** — Etsy Expert & Team Lead, Frontend Lead
+        `• **M. Hasnain** — Developer
 ` +
-        `• **Eng. Aqsa** — Flutter Mobile App Developer
+        `• **Eng. Aqsa** — Developer
 ` +
-        `• **M Usman Bari** — Microsoft Azure Cloud Engineering
+        `• **M Usman Bari** — Cloud Engineering Expert
 ` +
-        `• **Ahmad Rafique** — Shopify & AI Automation Specialist
+        `• **Ahmad Rafique** — Shopify Expert
 ` +
-        `• **Iqra** — Etsy Expert / Graphic Designer
+        `• **Iqra** — Etsy Expert
 ` +
-        `• **Khalil Ahmad** — Business Website Expert
+        `• **Khalil Ahmad** — Developer
 ` +
-        `• **Fiaz Ahmad** — Full Stack Developer, Backend & QA
+        `• **Fiaz Ahmad** — Developer
 ` +
-        `• **Muhammad Noman** — Full Stack MERN Developer
+        `• **Muhammad Noman** — Developer
 ` +
-        `• **Shumaila Zulfqar** — WordPress Developer
+        `• **Shumaila Zulfqar** — Developer
 ` +
-        `• **Ayesha Aslam** — Full Stack & WordPress Developer
+        `• **Ayesha Aslam** — Developer
 
 ` +
         `Full profiles: www.creativestackagency.dev/team` + contactCta
