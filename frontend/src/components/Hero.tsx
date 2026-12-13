@@ -246,7 +246,7 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative min-h-[90vh] sm:min-h-screen flex items-center justify-center pt-20 sm:pt-28 pb-10 sm:pb-16 px-3 sm:px-6 lg:px-8 font-sans overflow-hidden">
+    <section id="home" className="relative min-h-[90vh] sm:min-h-screen flex items-center justify-center pt-20 sm:pt-28 pb-10 sm:pb-16 px-4 sm:px-6 lg:px-8 font-sans overflow-hidden w-full max-w-[100vw]">
       {/* 1. Cinematic Background Video Layer */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
         <video
@@ -314,10 +314,10 @@ export default function Hero() {
       </div>
 
       {/* 3. Main Hero Content Layout */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 items-center pt-2 sm:pt-4">
+      <div className="relative z-10 max-w-7xl mx-auto w-full min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 items-center pt-2 sm:pt-4">
         
         {/* Left Column: Headlines & Call to Actions */}
-        <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-center lg:text-left">
+        <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-center lg:text-left w-full min-w-0 max-w-full">
           
           {/* Badge: AI / Tech Innovation */}
           <motion.div
@@ -336,7 +336,7 @@ export default function Hero() {
 
           {/* Main Headline */}
           <div className="min-h-[75px] xs:min-h-[95px] sm:min-h-[130px] lg:min-h-[155px] flex items-center justify-center lg:justify-start">
-            <h1 className="text-[1.65rem] xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-display leading-[1.18] sm:leading-[1.12] tracking-tight text-gray-900 dark:text-white drop-shadow-sm">
+            <h1 className="text-[1.55rem] xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold font-display leading-[1.18] sm:leading-[1.12] tracking-tight text-gray-900 dark:text-white drop-shadow-sm w-full max-w-full break-words">
               <span className="sr-only">{fullText}</span>
               <span aria-hidden="true">{text}</span>
               <span aria-hidden="true" className="animate-pulse text-blue-600 dark:text-accent font-light">|</span>
@@ -363,7 +363,7 @@ export default function Hero() {
             {['Generative AI Integration', 'Enterprise Cloud & DevOps', 'Full-Stack Web & Mobile', 'Autonomous Agents'].map((chip, i) => (
               <span 
                 key={i} 
-                className="px-2.5 py-1 rounded-lg text-[10px] xs:text-[11px] sm:text-xs font-medium bg-gray-100/90 dark:bg-white/5 border border-gray-200/80 dark:border-white/10 text-gray-700 dark:text-gray-300 backdrop-blur-xs whitespace-nowrap"
+                className="px-2.5 py-1 rounded-lg text-[10px] xs:text-[11px] sm:text-xs font-medium bg-gray-100/90 dark:bg-white/5 border border-gray-200/80 dark:border-white/10 text-gray-700 dark:text-gray-300 backdrop-blur-xs whitespace-normal text-center max-w-full"
               >
                 {chip}
               </span>
@@ -418,7 +418,7 @@ export default function Hero() {
         </div>
 
         {/* Right Column: High-Tech Interactive AI Studio Terminal */}
-        <div className="lg:col-span-5 relative mt-6 lg:mt-0 w-full max-w-lg mx-auto lg:max-w-none px-1 sm:px-0">
+        <div className="lg:col-span-5 relative mt-6 lg:mt-0 w-full min-w-0 max-w-lg mx-auto lg:max-w-none">
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
