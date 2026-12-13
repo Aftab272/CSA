@@ -93,7 +93,7 @@ export class GeminiService {
 ` +
         `• **Muhammad Sami Khan** — Team Lead
 ` +
-        `• **M. Hasnain** — Developer
+        `• **M. Hasnain** — Team Lead
 ` +
         `• **Eng. Aqsa** — Developer
 ` +

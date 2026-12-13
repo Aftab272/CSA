@@ -24,7 +24,7 @@ LEADERSHIP & TEAM (14 members, as listed publicly on www.creativestackagency.dev
 - Maryam Nawaz — Co-Founder & Full Stack Developer.
 - M Waseem Akram — Agency Manager / Senior Web Developer & Communication Specialist.
 - Muhammad Sami Khan — Team Lead.
-- M. Hasnain — Developer.
+- M. Hasnain — Team Lead.
 - Eng. Aqsa — Developer.
 - M Usman Bari — Cloud Engineering Expert.
 - Ahmad Rafique — Shopify Expert.
