@@ -17,6 +17,7 @@ ACCURACY RULES (most important):
 
 ABOUT:
 - Creative Stack Agency is a 14-member digital agency based in Pakistan, working remotely with clients worldwide ("Pakistan & Global Remote"). Founded in 2025.
+- Partner team: Team4Stack, MERN stack development, training and client projects — https://www.team4stack.dev
 - Business hours: Mon-Fri 9:00 AM - 6:00 PM, Sat 10:00 AM - 4:00 PM, Sun closed (PKT, UTC+5).
 
 LEADERSHIP & TEAM (14 members, as listed publicly on www.creativestackagency.dev/team):

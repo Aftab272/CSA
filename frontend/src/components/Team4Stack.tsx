@@ -23,7 +23,7 @@ export default function Team4Stack() {
             Building the Future of Team Collaboration & Digital Innovation. A centralized ecosystem for project management, learning, and growth.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center pt-4">
-            <a href="https://www.team4stack.com" target="_blank" rel="noopener noreferrer" className="bg-accent text-primary px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(0,212,255,0.5)] transition">
+            <a href="https://www.team4stack.dev" target="_blank" rel="noopener noreferrer" className="bg-accent text-primary px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(0,212,255,0.5)] transition">
               <ExternalLink size={20} /> Visit Team4Stack
             </a>
             <a href="#" className="border-2 border-accent text-accent px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold flex items-center justify-center gap-2 hover:bg-accent/10 transition">
