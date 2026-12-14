@@ -9,7 +9,7 @@ const channels = [
   { name: 'Snapchat', handle: 'Creative Stack Agency', url: '', icon: '/images/social/snapchat.jpg' },
   { name: 'Twitter / X', handle: 'Creative Stack Agency', url: '', icon: '/images/social/twitter.jpg' },
   { name: 'Threads', handle: '@creativestackagency', url: 'https://www.threads.net/@creativestackagency', icon: '/images/social/threads.jpg' },
-  { name: 'WhatsApp', handle: '+92 302 7434569', url: 'https://wa.me/923027434569', icon: '/images/social/whatsapp.jpg' },
+  { name: 'WhatsApp', handle: 'Chat with us', url: 'https://wa.me/923027434569', icon: '/images/social/whatsapp.jpg' },
 ];
 
 export default function SocialShowcase() {
