@@ -134,10 +134,7 @@ export default function FloatingContact() {
             >
               {/* Inner sheen */}
               <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/15 to-white/30 pointer-events-none" />
-              <div className="relative flex items-center justify-center">
-                <Bot size={25} className="text-white drop-shadow-md" />
-                <Sparkles size={13} className="absolute -top-1.5 -right-1.5 text-cyan-300 animate-pulse" />
-              </div>
+              <img src="/images/beemim-ai.jpg" alt="Beemim AI Assistant" className="absolute inset-0 w-full h-full object-cover rounded-full" />
             </motion.button>
           </div>
 
