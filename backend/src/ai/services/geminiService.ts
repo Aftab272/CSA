@@ -1,4 +1,4 @@
-import { getGeminiClient, DEFAULT_GEMINI_MODEL, FALLBACK_GEMINI_MODEL } from '../config/gemini.js';
+import { DEFAULT_GEMINI_MODEL, FALLBACK_GEMINI_MODEL } from '../config/gemini.js';
 import { BEEMIM_SYSTEM_INSTRUCTION } from '../prompts/systemPrompt.js';
 import { buildChatSystemInstruction } from '../prompts/chatPrompt.js';
 import { buildImagePrompt, ImageActionType } from '../prompts/imagePrompt.js';
@@ -347,47 +347,73 @@ You can also ask me about our services, team, courses, portfolio, or how to star
       return this.generateSmartFallback(userPrompt);
     }
 
-    const genAI = getGeminiClient(key);
     const systemInstruction = options.systemInstruction || BEEMIM_SYSTEM_INSTRUCTION;
 
-    try {
-      const model = genAI.getGenerativeModel({
-        model: DEFAULT_GEMINI_MODEL,
-        systemInstruction,
-        generationConfig: {
-          temperature: options.temperature ?? 0.7,
-          responseMimeType: options.responseMimeType,
-        },
-      });
+    // Direct REST call with x-goog-api-key header. The deprecated
+    // @google/generative-ai SDK rejects new AQ.-format AI Studio keys
+    // (401 ACCESS_TOKEN_TYPE_UNSUPPORTED); the native endpoint accepts them.
+    const toParts = (item: any): any[] => {
+      if (typeof item === 'string') return [{ text: item }];
+      if (item?.inlineData) return [{ inlineData: item.inlineData }];
+      if (Array.isArray(item?.parts)) return item.parts;
+      return [{ text: String(item ?? '') }];
+    };
+    const contents = Array.isArray(content)
+      ? content.map((item: any) =>
+          item && typeof item === 'object' && 'role' in item
+            ? { role: item.role, parts: toParts(item) }
+            : { role: 'user', parts: toParts(item) },
+        )
+      : [{ role: 'user', parts: toParts(content) }];
 
-      const result = await Promise.race([
-        model.generateContent(content),
-        new Promise<never>((_, reject) => setTimeout(() => reject(new Error('AI request timed out')), 20000)),
-      ]);
-      const response = await result.response;
-      return response.text() || '';
+    const callModel = async (modelName: string): Promise<string> => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            signal: controller.signal,
+            body: JSON.stringify({
+              contents,
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              generationConfig: {
+                temperature: options.temperature ?? 0.7,
+                ...(options.responseMimeType ? { responseMimeType: options.responseMimeType } : {}),
+              },
+            }),
+          },
+        );
+        const data: any = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `Gemini API error ${res.status}`);
+        }
+        const text = (data?.candidates?.[0]?.content?.parts || [])
+          .map((part: any) => part?.text || '')
+          .join('');
+        if (!text) throw new Error('Gemini returned an empty response');
+        return text;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    try {
+      return await callModel(DEFAULT_GEMINI_MODEL);
     } catch (err: any) {
       console.warn(`Primary model ${DEFAULT_GEMINI_MODEL} failed, attempting fallback to ${FALLBACK_GEMINI_MODEL}:`, err.message);
       try {
-        const fallbackModel = genAI.getGenerativeModel({
-          model: FALLBACK_GEMINI_MODEL,
-          systemInstruction,
-          generationConfig: {
-            temperature: options.temperature ?? 0.7,
-            responseMimeType: options.responseMimeType,
-          },
-        });
-
-        const fallbackResult = await Promise.race([
-          fallbackModel.generateContent(content),
-          new Promise<never>((_, reject) => setTimeout(() => reject(new Error('AI request timed out')), 20000)),
-        ]);
-        const fallbackRes = await fallbackResult.response;
-        return fallbackRes.text() || '';
+        return await callModel(FALLBACK_GEMINI_MODEL);
       } catch (fallbackErr: any) {
+        console.warn('Gemini fallback model failed, using grounded fallback:', fallbackErr.message);
         let userPrompt = '';
         if (typeof content === 'string') userPrompt = content;
-        else if (Array.isArray(content)) userPrompt = content[content.length - 1]?.parts?.[0]?.text || '';
+        else if (Array.isArray(content)) {
+          const last = content[content.length - 1];
+          userPrompt = typeof last === 'string' ? last : last?.parts?.[0]?.text || '';
+        }
         return this.generateSmartFallback(userPrompt);
       }
     }
