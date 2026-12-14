@@ -3,7 +3,7 @@ import LegalLayout from './LegalLayout';
 
 const RefundPolicy: React.FC = () => {
   return (
-    <LegalLayout title="Refund Policy" lastUpdated="July 17, 2026">
+    <LegalLayout title="Refund Policy" lastUpdated="December 14, 2026">
       <section>
         <h2>1. General Policy</h2>
         <p>

@@ -3,7 +3,7 @@ import LegalLayout from './LegalLayout';
 
 const CookiePolicy: React.FC = () => {
   return (
-    <LegalLayout title="Cookie Policy" lastUpdated="July 17, 2026">
+    <LegalLayout title="Cookie Policy" lastUpdated="December 14, 2026">
       <section>
         <h2>1. Introduction</h2>
         <p>
