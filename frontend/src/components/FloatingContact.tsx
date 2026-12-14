@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus, X, Bot, Sparkles, MessageCircle } from 'lucide-react';
 import { SiWhatsapp, SiFiverr } from '@icons-pack/react-simple-icons';
@@ -8,6 +8,13 @@ export default function FloatingContact() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isAiOpen, setIsAiOpen] = useState(false);
   const [hoveredButton, setHoveredButton] = useState<string | null>(null);
+  const [showFiverrIcon, setShowFiverrIcon] = useState(false);
+
+  useEffect(() => {
+    if (isContactOpen) return;
+    const timer = setInterval(() => setShowFiverrIcon((v) => !v), 2000);
+    return () => clearInterval(timer);
+  }, [isContactOpen]);
 
   const contactButtons = [
     { 
@@ -156,12 +163,18 @@ export default function FloatingContact() {
               aria-label={isContactOpen ? 'Close contact menu' : 'Open contact menu'}
             >
               <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/15 to-white/30 pointer-events-none" />
-              <motion.div
-                animate={{ rotate: isContactOpen ? 135 : 0 }}
-                transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-              >
-                <Plus size={26} className="stroke-[2.5]" />
-              </motion.div>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={isContactOpen ? 'close' : showFiverrIcon ? 'fiverr' : 'whatsapp'}
+                  initial={{ opacity: 0, rotateY: 90, scale: 0.7 }}
+                  animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotateY: -90, scale: 0.7 }}
+                  transition={{ duration: 0.35 }}
+                  className="flex items-center justify-center"
+                >
+                  {isContactOpen ? <X size={26} className="stroke-[2.5]" /> : showFiverrIcon ? <SiFiverr className="w-6 h-6" /> : <SiWhatsapp className="w-6 h-6" />}
+                </motion.span>
+              </AnimatePresence>
             </motion.button>
           </div>
 
