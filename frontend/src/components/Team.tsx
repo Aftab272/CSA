@@ -148,7 +148,7 @@ const MemberCard: React.FC<MemberCardProps> = ({ member, onSelect }) => {
           className="team-card-role text-xs sm:text-sm font-normal leading-snug line-clamp-2"
           style={{ color: 'rgba(255, 255, 255, 0.92)' }}
         >
-          {member.position || member.role}
+          Member of CSA
         </p>
       </div>
     </motion.div>
