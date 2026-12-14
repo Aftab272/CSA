@@ -104,7 +104,11 @@ export default function Testimonials() {
               </div>
               <p className="text-sm sm:text-[15px] text-gray-700 dark:text-gray-200 leading-relaxed flex-1">"{review.comment}"</p>
               <div className="flex items-center gap-3 mt-6 pt-5 border-t border-gray-100 dark:border-white/10">
-                <span className="w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-sm">{initials(review.name)}</span>
+                {review.image && review.image.startsWith('http') ? (
+                  <img src={review.image} alt={review.name} loading="lazy" className="w-11 h-11 shrink-0 rounded-full object-cover border-2 border-blue-500/30" />
+                ) : (
+                  <span className="w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-sm">{initials(review.name)}</span>
+                )}
                 <div className="min-w-0">
                   <p className="font-bold text-sm text-gray-900 dark:text-white flex items-center gap-1.5 truncate">{review.name}<BadgeCheck className="w-4 h-4 shrink-0 text-blue-500" /></p>
                   <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{[review.company && review.company !== 'Verified Client' ? review.company : null, review.service].filter(Boolean).join(' · ') || 'Verified Client'}</p>
