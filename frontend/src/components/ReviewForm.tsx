@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Star, Upload, Send, CheckCircle, Loader2 } from 'lucide-react';
 import { submitReview } from '../lib/api';
@@ -7,6 +7,46 @@ export default function ReviewForm() {
   const [name, setName] = useState('');
   const [service, setService] = useState('Web Development');
   const [location, setLocation] = useState('');
+  const [countries, setCountries] = useState<string[]>([]);
+  const [states, setStates] = useState<string[]>([]);
+  const [cities, setCities] = useState<string[]>([]);
+  const [country, setCountry] = useState('');
+  const [stateName, setStateName] = useState('');
+  const [city, setCity] = useState('');
+
+  useEffect(() => {
+    fetch('https://countriesnow.space/api/v0.1/countries/positions')
+      .then((r) => r.json())
+      .then((d) => setCountries((d.data || []).map((c: any) => c.name).sort()))
+      .catch(() => setCountries([]));
+  }, []);
+
+  const pickCountry = async (value: string) => {
+    setCountry(value); setStateName(''); setCity(''); setStates([]); setCities([]);
+    setLocation(value);
+    if (!value) return;
+    try {
+      const r = await fetch('https://countriesnow.space/api/v0.1/countries/states', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ country: value }) });
+      const d = await r.json();
+      setStates((d.data?.states || []).map((x: any) => x.name).sort());
+    } catch { setStates([]); }
+  };
+
+  const pickState = async (value: string) => {
+    setStateName(value); setCity(''); setCities([]);
+    setLocation([value, country].filter(Boolean).join(', '));
+    if (!value) return;
+    try {
+      const r = await fetch('https://countriesnow.space/api/v0.1/countries/state/cities', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ country, state: value }) });
+      const d = await r.json();
+      setCities((d.data || []).sort());
+    } catch { setCities([]); }
+  };
+
+  const pickCity = (value: string) => {
+    setCity(value);
+    setLocation([value, stateName, country].filter(Boolean).join(', '));
+  };
   const [comment, setComment] = useState('');
   const [rating, setRating] = useState(5);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -77,7 +117,7 @@ export default function ReviewForm() {
   const handleReset = () => {
     setName('');
     setService('Web Development');
-    setLocation('');
+    setLocation(''); setCountry(''); setStateName(''); setCity(''); setStates([]); setCities([]);
     setComment('');
     setRating(5);
     setImageFile(null);
@@ -109,14 +149,22 @@ export default function ReviewForm() {
               </div>
 
               <div>
-                <label className="block text-[11px] sm:text-xs font-bold text-gray-700 dark:text-gray-400 uppercase tracking-wider mb-1.5 sm:mb-2">Your Location (City, Country)</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Lahore, Pakistan"
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                  className="w-full p-3 sm:p-4 text-xs sm:text-sm bg-gray-50 dark:bg-primary border border-gray-200 dark:border-white/10 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition"
-                />
+                <label className="block text-[11px] sm:text-xs font-bold text-gray-700 dark:text-gray-400 uppercase tracking-wider mb-1.5 sm:mb-2">Your Location</label>
+                <div className="grid sm:grid-cols-3 gap-2.5">
+                  <select value={country} onChange={(e) => void pickCountry(e.target.value)} className="w-full p-3 sm:p-3.5 text-xs sm:text-sm bg-gray-50 dark:bg-primary border border-gray-200 dark:border-white/10 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition">
+                    <option value="">Select Country</option>
+                    {countries.map((c) => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                  <select value={stateName} onChange={(e) => void pickState(e.target.value)} disabled={!country || states.length === 0} className="w-full p-3 sm:p-3.5 text-xs sm:text-sm bg-gray-50 dark:bg-primary border border-gray-200 dark:border-white/10 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition disabled:opacity-50">
+                    <option value="">Select State / Province</option>
+                    {states.map((x) => <option key={x} value={x}>{x}</option>)}
+                  </select>
+                  <select value={city} onChange={(e) => pickCity(e.target.value)} disabled={!stateName || cities.length === 0} className="w-full p-3 sm:p-3.5 text-xs sm:text-sm bg-gray-50 dark:bg-primary border border-gray-200 dark:border-white/10 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition disabled:opacity-50">
+                    <option value="">Select City</option>
+                    {cities.map((x) => <option key={x} value={x}>{x}</option>)}
+                  </select>
+                </div>
+                {location && <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">Selected: {location}</p>}
               </div>
 
               <div>
