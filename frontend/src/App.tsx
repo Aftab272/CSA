@@ -10,6 +10,8 @@ import Services from './components/Services';
 import Courses from './components/Courses';
 import About from './components/About';
 import ReviewsSection from './components/ReviewsSection';
+import TeamVideosSection from './components/TeamVideosSection';
+import SocialShowcase from './components/SocialShowcase';
 import Footer from './components/Footer';
 import Projects from './components/Projects';
 import FloatingContact from './components/FloatingContact';
@@ -155,6 +157,8 @@ function AppContent() {
       <About />
       <Projects limit={3} showExploreLink={true} />
       <Courses limit={3} showExploreLink={true} />
+      <TeamVideosSection />
+      <SocialShowcase />
       <ReviewsSection />
 
       {/* High-Impact Project Consultation CTA Banner */}
