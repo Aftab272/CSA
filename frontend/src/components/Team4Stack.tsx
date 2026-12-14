@@ -34,10 +34,14 @@ export default function Team4Stack() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {screenshots.map((item, i) => (
-            <motion.div 
-              key={i} 
+            <motion.a
+              key={i}
+              href="https://www.team4stack.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${item.title} - visit www.team4stack.dev`}
               whileHover={{ scale: 1.05 }}
-              className="rounded-2xl overflow-hidden border border-white/10 shadow-xl"
+              className="block rounded-2xl overflow-hidden border border-white/10 shadow-xl cursor-pointer"
             >
               <img 
                 loading="lazy" 
@@ -51,8 +55,8 @@ export default function Team4Stack() {
                 }}
                 className="w-full h-48 object-cover" 
               />
-              <div className="p-4 bg-secondary text-center text-sm font-bold">{item.title}</div>
-            </motion.div>
+              <div className="p-4 bg-secondary text-center text-sm font-bold">{item.title} · www.team4stack.dev</div>
+            </motion.a>
           ))}
         </div>
       </div>
