@@ -113,7 +113,7 @@ export const initialAuthors: Author[] = [
     name: 'Iqra',
     position: 'Etsy Expert',
     bio: 'Etsy Expert at Creative Stack Agency helping sellers with shop setup, listings and marketplace presentation.',
-    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1791604438/e5q71pcn8oahfxpn8fcs.jpg',
+    image: 'https://www.creativestackagency.dev/images/team/iqra.jpg',
     socials: {},
   },
   {

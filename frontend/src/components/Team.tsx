@@ -69,12 +69,14 @@ const normalizeMember = (m: TeamMemberContent): TeamMemberContent => {
     ['aqsa', 'Developer'],
     ['usman', 'Cloud Engineering Expert'],
     ['ahmad rafique', 'Shopify Expert'],
-    ['iqra', 'Etsy Expert'],
-  ];
+      ];
   for (const [key, title] of confirmedTitles) {
     if (name.includes(key)) {
       return { ...m, position: title, role: title, badge: title };
     }
+  }
+  if (name.includes('iqra')) {
+    return { ...m, position: 'Etsy Expert', role: 'Etsy Expert', badge: 'Etsy Expert', image: '/images/team/iqra.jpg' };
   }
   if (name.includes('ayesha')) {
     return { ...m, position: 'Developer', role: 'Developer', badge: 'Developer', image: '/images/team/ayesha-aslam.jpg' };
