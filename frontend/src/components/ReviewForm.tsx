@@ -6,6 +6,7 @@ import { submitReview } from '../lib/api';
 export default function ReviewForm() {
   const [name, setName] = useState('');
   const [service, setService] = useState('Web Development');
+  const [location, setLocation] = useState('');
   const [comment, setComment] = useState('');
   const [rating, setRating] = useState(5);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -56,7 +57,7 @@ export default function ReviewForm() {
       // Review data secure backend API ke zariye submit karein
       await submitReview({
         name: name.trim(),
-        company: 'Verified Client',
+        company: location.trim() || 'Verified Client',
         image: finalImageUrl,
         service,
         rating,
@@ -76,6 +77,7 @@ export default function ReviewForm() {
   const handleReset = () => {
     setName('');
     setService('Web Development');
+    setLocation('');
     setComment('');
     setRating(5);
     setImageFile(null);
@@ -103,6 +105,17 @@ export default function ReviewForm() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="w-full p-3 sm:p-4 text-xs sm:text-sm bg-gray-50 dark:bg-primary border border-gray-200 dark:border-white/10 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition" 
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] sm:text-xs font-bold text-gray-700 dark:text-gray-400 uppercase tracking-wider mb-1.5 sm:mb-2">Your Location (City, Country)</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Lahore, Pakistan"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  className="w-full p-3 sm:p-4 text-xs sm:text-sm bg-gray-50 dark:bg-primary border border-gray-200 dark:border-white/10 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 transition"
                 />
               </div>
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Star, AlertCircle, RefreshCw, BadgeCheck, Quote } from 'lucide-react';
+import { Star, AlertCircle, RefreshCw, BadgeCheck, Quote, MapPin } from 'lucide-react';
 import type { Review } from '../data/reviews';
 import { fetchVerifiedReviews } from '../lib/api';
 
@@ -111,7 +111,7 @@ export default function Testimonials() {
                 )}
                 <div className="min-w-0">
                   <p className="font-bold text-sm text-gray-900 dark:text-white flex items-center gap-1.5 truncate">{review.name}<BadgeCheck className="w-4 h-4 shrink-0 text-blue-500" /></p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{[review.company && review.company !== 'Verified Client' ? review.company : null, review.service].filter(Boolean).join(' · ') || 'Verified Client'}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate flex items-center gap-1">{review.company && review.company !== 'Verified Client' ? (<><MapPin className="w-3.5 h-3.5 shrink-0 text-blue-500" />{review.company}{review.service ? ` · ${review.service}` : ''}</>) : (review.service || 'Verified Client')}</p>
                 </div>
               </div>
             </article>
