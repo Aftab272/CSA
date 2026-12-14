@@ -16,7 +16,6 @@ import FloatingContact from './components/FloatingContact';
 import ScrollToTop from './components/ScrollToTop';
 import { Helmet } from 'react-helmet-async';
 import { AdminProvider, useAdmin } from './context/AdminContext';
-import AdContainer from './components/AdContainer';
 import Analytics from './components/Analytics';
 import CustomCursor from './components/CustomCursor';
 import CookieConsentBanner from './components/CookieConsentBanner';
@@ -152,10 +151,8 @@ function AppContent() {
           </div>
         </div>
       )}
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6"><AdContainer id="ad-below-hero" /></div>
       <Services limit={3} showExploreLink={true} />
       <About />
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6"><AdContainer id="ad-between-sections-1" /></div>
       <Projects limit={3} showExploreLink={true} />
       <Courses limit={3} showExploreLink={true} />
       <ReviewsSection />

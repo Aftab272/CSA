@@ -75,6 +75,9 @@ const AdContainer: React.FC<AdContainerProps> = ({
       } ${className}`}
       style={!isFilled ? { minHeight: 0, height: 0, padding: 0, margin: 0, border: 'none' } : undefined}
     >
+      {isFilled && (
+        <div className="mb-1 text-[10px] uppercase tracking-widest text-gray-400 dark:text-gray-500">Advertisement</div>
+      )}
       <ins
         ref={adRef}
         className="adsbygoogle"
