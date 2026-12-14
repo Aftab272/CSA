@@ -76,6 +76,9 @@ const normalizeMember = (m: TeamMemberContent): TeamMemberContent => {
       return { ...m, position: title, role: title, badge: title };
     }
   }
+  if (name.includes('ayesha')) {
+    return { ...m, position: 'Developer', role: 'Developer', badge: 'Developer', image: '/images/team/ayesha-aslam.jpg' };
+  }
   return { ...m, position: 'Developer', role: 'Developer', badge: 'Developer' };
 };
 
