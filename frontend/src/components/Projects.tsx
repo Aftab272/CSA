@@ -152,7 +152,7 @@ export default function Projects({ limit, showExploreLink }: ProjectsProps) {
                 key={project._id || project.id || project.title}
                 className="group bg-white dark:bg-secondary/70 backdrop-blur-xl rounded-2xl sm:rounded-3xl overflow-hidden border border-gray-200/90 dark:border-white/10 hover:border-blue-500/40 shadow-[0_4px_25px_rgba(0,0,0,0.06)] dark:shadow-xl hover:shadow-[0_14px_35px_rgba(37,99,235,0.18)] transition-all flex flex-col h-full"
               >
-                <div className="relative overflow-hidden h-44 sm:h-56 bg-gray-100 dark:bg-primary/40 shrink-0">
+                <a href="https://www.team4stack.dev" target="_blank" rel="noopener noreferrer" aria-label={`${project.title} - visit www.team4stack.dev`} className="relative block overflow-hidden h-44 sm:h-56 bg-gray-100 dark:bg-primary/40 shrink-0 cursor-pointer">
                   <img
                     loading="lazy"
                     src={project.gallery?.[0] || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80'}
@@ -171,7 +171,7 @@ export default function Projects({ limit, showExploreLink }: ProjectsProps) {
                       {project.category}
                     </span>
                   </div>
-                </div>
+                </a>
 
                 <div className="p-4 sm:p-6 flex-1 flex flex-col">
                   <h3 className="text-lg sm:text-xl font-bold font-display text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-2">
