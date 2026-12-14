@@ -122,66 +122,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://www.creativestackagency.dev/blog/css-architecture-tailwind-vs-css-modules</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.creativestackagency.dev/blog/securing-authentication-jwts-refresh-tokens-httponly-cookies</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.creativestackagency.dev/blog/wordpress-speed-optimization-caching-database-cdn</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.creativestackagency.dev/blog/git-github-team-collaboration-branching-pr-reviews</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.creativestackagency.dev/blog/microservices-vs-monoliths-practical-architecture-guide</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.creativestackagency.dev/blog/web-accessibility-wcag-compliance-guide</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.creativestackagency.dev/blog/mongodb-aggregation-pipeline-analytics-queries</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.creativestackagency.dev/blog/organic-content-strategy-schema-markup-seo</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.creativestackagency.dev/blog/asynchronous-javascript-deep-dive-event-loop</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.creativestackagency.dev/blog/mobile-first-responsive-design-container-queries</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
   <!-- Legal Pages -->
   <url>
     <loc>https://www.creativestackagency.dev/privacy-policy</loc>

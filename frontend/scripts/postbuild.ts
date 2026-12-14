@@ -42,6 +42,23 @@ const routes = [
   'courses',
   'contact',
   'blog',
+  // Published blog articles (keep in sync with backend initialPosts and
+  // public/sitemap.xml). Without a physical entrypoint, Vercel serves a
+  // hard 404 for direct visits, refreshes, shares, and crawler fetches
+  // of /blog/<slug>, even though in-app navigation works.
+  'blog/complete-web-development-roadmap-for-beginners-2026',
+  'blog/frontend-vs-backend-development-engineering-guide',
+  'blog/mastering-modern-react-nextjs-architecture',
+  'blog/nodejs-express-api-security-hardening-techniques',
+  'blog/technical-seo-core-web-vitals-speed-optimization',
+  'blog/automated-cicd-pipelines-cloud-deployments-guide',
+  'blog/modern-ui-ux-design-systems-guide',
+  'blog/freelance-developer-blueprint-landing-high-ticket-clients',
+  'blog/typescript-best-practices-strict-typing-generics',
+  'blog/database-design-postgresql-indexing-query-tuning',
+  'blog/docker-containerization-full-stack-developers-guide',
+  'blog/headless-shopify-nextjs-ecommerce-architecture',
+  'terms',
   'offline',
   'privacy-policy',
   'terms-and-conditions',
