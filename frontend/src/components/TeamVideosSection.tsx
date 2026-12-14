@@ -50,7 +50,7 @@ export default function TeamVideosSection() {
       </div>
       {active && (
         <div className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setActive(null)}>
-          <div className="relative w-full max-w-3xl aspect-video bg-black rounded-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
+          <div className="relative w-full max-w-[420px] aspect-[9/16] max-h-[92vh] bg-black rounded-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
             <button onClick={() => setActive(null)} aria-label="Close video" className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center cursor-pointer"><X className="w-5 h-5" /></button>
             {active.url.endsWith('.mp4') ? (
               <video src={active.url} controls autoPlay className="w-full h-full" />
