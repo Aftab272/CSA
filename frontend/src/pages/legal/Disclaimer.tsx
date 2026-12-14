@@ -3,7 +3,7 @@ import LegalLayout from './LegalLayout';
 
 const Disclaimer: React.FC = () => {
   return (
-    <LegalLayout title="Disclaimer" lastUpdated="July 17, 2026">
+    <LegalLayout title="Disclaimer" lastUpdated="December 14, 2026">
       <section>
         <h2>1. Website Disclaimer</h2>
         <p>

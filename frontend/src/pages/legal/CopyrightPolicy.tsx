@@ -3,7 +3,7 @@ import LegalLayout from './LegalLayout';
 
 const CopyrightPolicy: React.FC = () => {
   return (
-    <LegalLayout title="Copyright Policy" lastUpdated="July 17, 2026">
+    <LegalLayout title="Copyright Policy" lastUpdated="December 14, 2026">
       <section>
         <h2>1. Ownership of Content</h2>
         <p>

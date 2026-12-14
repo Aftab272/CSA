@@ -3,11 +3,11 @@ import LegalLayout from './LegalLayout';
 
 const PrivacyPolicy: React.FC = () => {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="July 17, 2026">
+    <LegalLayout title="Privacy Policy" lastUpdated="December 14, 2026">
       <section>
         <h2>1. Introduction</h2>
         <p>
-          Welcome to Creative Stack Agency (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). We are dedicated to respecting and protecting the privacy of all visitors to our website (<a href="https://creativestackagency.dev" className="text-blue-500 underline">https://creativestackagency.dev</a>). This Privacy Policy document outlines the types of personal data and information that is collected, recorded, and utilized by Creative Stack Agency and explains how we comply with applicable privacy laws and third-party advertising requirements, including <strong>Google AdSense</strong>.
+          Welcome to Creative Stack Agency (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). We are dedicated to respecting and protecting the privacy of all visitors to our website (<a href="https://www.creativestackagency.dev" className="text-blue-500 underline">www.creativestackagency.dev</a>). This Privacy Policy document outlines the types of personal data and information that is collected, recorded, and utilized by Creative Stack Agency and explains how we comply with applicable privacy laws and third-party advertising requirements, including <strong>Google AdSense</strong>.
         </p>
       </section>
 
@@ -119,13 +119,27 @@ const PrivacyPolicy: React.FC = () => {
       </section>
 
       <section>
-        <h2>11. Contact Us</h2>
+        <h2>11. Consent and Advertising Choices</h2>
+        <p>
+          Where required by law, we ask for your consent before using non-essential cookies, including advertising cookies used by Google AdSense. You can accept or reject non-essential cookies through our cookie consent banner, change your choice at any time through your browser settings, and opt out of personalized advertising through Google Ads Settings linked above. Rejecting advertising cookies does not prevent you from using our website; you may simply see less relevant advertisements.
+        </p>
+        <p>
+          We keep contact-form, email, and WhatsApp inquiries only as long as needed to respond to you, deliver agreed services, and meet legal or accounting obligations. You may ask us to access, correct, or delete your personal information at any time using the contact details below.
+        </p>
+      </section>
+
+      <section>
+        <h2>12. Contact Us</h2>
         <p>
           If you have questions, inquiries, or comments about this Privacy Policy or wish to exercise your data rights, please contact our administrative team:
           <br />
-          <strong>Email:</strong> <a href="mailto:creativestackagency513@gmail.com" className="text-blue-500 underline">creativestackagency513@gmail.com</a> or <a href="mailto:creativestackagency513@gmail.com" className="text-blue-500 underline">creativestackagency513@gmail.com</a>
+          <strong>Email:</strong> <a href="mailto:creativestackagency513@gmail.com" className="text-blue-500 underline">creativestackagency513@gmail.com</a>
           <br />
-          <strong>Website:</strong> <a href="https://creativestackagency.dev" className="text-blue-500 underline">https://creativestackagency.dev</a>
+          <strong>WhatsApp:</strong> <a href="https://wa.me/923027434569" target="_blank" rel="noopener noreferrer" className="text-blue-500 underline">+92 302 7434569</a>
+          <br />
+          <strong>Location:</strong> Pakistan &amp; Global Remote
+          <br />
+          <strong>Website:</strong> <a href="https://www.creativestackagency.dev" className="text-blue-500 underline">www.creativestackagency.dev</a>
         </p>
       </section>
     </LegalLayout>

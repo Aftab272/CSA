@@ -3,7 +3,7 @@ import LegalLayout from './LegalLayout';
 
 const TermsAndConditions: React.FC = () => {
   return (
-    <LegalLayout title="Terms & Conditions" lastUpdated="July 17, 2026">
+    <LegalLayout title="Terms & Conditions" lastUpdated="December 14, 2026">
       <section>
         <h2>1. Agreement to Terms</h2>
         <p>
@@ -42,7 +42,7 @@ const TermsAndConditions: React.FC = () => {
       <section>
         <h2>6. Governing Law</h2>
         <p>
-          These Terms and Conditions and your use of the website are governed by and construed in accordance with the laws of the jurisdiction in which Creative Stack Agency operates.
+          These Terms and Conditions and your use of the website are governed by and construed in accordance with the laws of Pakistan. Creative Stack Agency operates from Pakistan and serves clients remotely worldwide; mandatory consumer protections in your country of residence still apply where required by law.
         </p>
       </section>
 
@@ -52,6 +52,10 @@ const TermsAndConditions: React.FC = () => {
           In order to resolve a complaint regarding the website or to receive further information regarding use of the website, please contact us at:
           <br />
           <strong>Email:</strong> creativestackagency513@gmail.com
+          <br />
+          <strong>WhatsApp:</strong> +92 302 7434569
+          <br />
+          <strong>Website:</strong> www.creativestackagency.dev
         </p>
       </section>
     </LegalLayout>
