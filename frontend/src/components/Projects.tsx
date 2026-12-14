@@ -210,12 +210,15 @@ export default function Projects({ limit, showExploreLink }: ProjectsProps) {
                         <ExternalLink size={13} />
                       </a>
                     ) : (
-                      <button
-                        onClick={() => setSelectedProject(project)}
-                        className="flex-1 py-2.5 sm:py-3 px-3 sm:px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-xl text-xs sm:text-sm transition-all shadow-[0_0_15px_rgba(37,99,235,0.3)] hover:shadow-[0_0_25px_rgba(37,99,235,0.5)] transform hover:-translate-y-0.5 text-center cursor-pointer"
+                      <a
+                        href="https://www.team4stack.dev"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 py-2.5 sm:py-3 px-3 sm:px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-xl text-xs sm:text-sm transition-all shadow-[0_0_15px_rgba(37,99,235,0.3)] hover:shadow-[0_0_25px_rgba(37,99,235,0.5)] transform hover:-translate-y-0.5 flex items-center justify-center gap-1.5 text-center cursor-pointer"
                       >
-                        Case Study
-                      </button>
+                        <span>Live Demo</span>
+                        <ExternalLink size={13} />
+                      </a>
                     )}
                     <button
                       onClick={() => setSelectedProject(project)}
