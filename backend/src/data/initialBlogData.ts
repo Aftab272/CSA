@@ -49,7 +49,7 @@ export const initialAuthors: Author[] = [
     name: 'Muhammad Aftab Akram',
     position: 'Founder & CEO',
     bio: 'Founder and CEO of Creative Stack Agency, leading a 14-member team building websites, web apps and online stores for clients in Pakistan and remotely worldwide.',
-    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1791571656/coewr6c0n33uytwifryt.png',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/c_crop,g_custom/v1791877929/ljah7jfo1xj7imeip178.jpg',
     socials: { github: 'https://github.com/Aftab272', linkedin: 'https://www.linkedin.com/in/m-aftab-akram-3a297b407' },
   },
   {
@@ -57,7 +57,7 @@ export const initialAuthors: Author[] = [
     name: 'Maryam Nawaz',
     position: 'Co-Founder',
     bio: 'Co-Founder at Creative Stack Agency and full stack developer working across web applications, content systems and client projects.',
-    image: 'https://ui-avatars.com/api/?name=Maryam+Nawaz&background=1d4ed8&color=fff&size=400',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1787728849/n5camjhr5hxkznviifgd.jpg',
     socials: {},
   },
   {
@@ -65,7 +65,7 @@ export const initialAuthors: Author[] = [
     name: 'M Waseem Akram',
     position: 'Agency Manager',
     bio: 'Agency Manager at Creative Stack Agency, coordinating projects, client communication and delivery across the team.',
-    image: 'https://ui-avatars.com/api/?name=M+Waseem+Akram&background=0f766e&color=fff&size=400',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/c_fill,ar_3:4,g_auto/v1796812747/yk39ela7i9jkvpeenlf0.jpg',
     socials: {},
   },
   {
@@ -73,7 +73,7 @@ export const initialAuthors: Author[] = [
     name: 'Muhammad Sami Khan',
     position: 'Team Lead',
     bio: 'Team Lead at Creative Stack Agency, guiding full stack development work and technical delivery for client projects.',
-    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1791571654/fi3dmmdk8xed5zbkew3s.png',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/c_crop,g_custom/v1796816489/ieizmzbdkcr0rqnpvpfn.png',
     socials: {},
   },
   {
@@ -81,7 +81,7 @@ export const initialAuthors: Author[] = [
     name: 'M. Hasnain',
     position: 'Team Lead',
     bio: 'Team Lead at Creative Stack Agency focused on frontend development, interfaces and user experience.',
-    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1791571661/isjb7s3h9inxrsyruugu.png',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/c_crop,g_custom/v1791605432/rvwflhp8gp3ggwu1onle.jpg',
     socials: {},
   },
   {
@@ -89,7 +89,7 @@ export const initialAuthors: Author[] = [
     name: 'Eng. Aqsa',
     position: 'Developer',
     bio: 'Developer at Creative Stack Agency contributing to web projects and design implementation.',
-    image: 'https://ui-avatars.com/api/?name=Aqsa&background=7c3aed&color=fff&size=400',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1787728844/g7xdg49m3zxsuw6wmngg.jpg',
     socials: {},
   },
   {
@@ -97,7 +97,7 @@ export const initialAuthors: Author[] = [
     name: 'M Usman Bari',
     position: 'Cloud Engineering Expert',
     bio: 'Cloud Engineering Expert at Creative Stack Agency working on hosting, deployment and infrastructure reliability.',
-    image: 'https://ui-avatars.com/api/?name=M+Usman+Bari&background=0369a1&color=fff&size=400',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/c_crop,g_custom/v1791908430/u6j2rbhr7zcobjkojxli.jpg',
     socials: {},
   },
   {
@@ -105,7 +105,7 @@ export const initialAuthors: Author[] = [
     name: 'Ahmad Rafique',
     position: 'Shopify Expert',
     bio: 'Shopify Expert at Creative Stack Agency building and improving online stores for sellers.',
-    image: 'https://ui-avatars.com/api/?name=Ahmad+Rafique&background=15803d&color=fff&size=400',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1787728843/igowtl4muyo88py9sxgm.jpg',
     socials: {},
   },
   {
@@ -113,7 +113,7 @@ export const initialAuthors: Author[] = [
     name: 'Iqra',
     position: 'Etsy Expert',
     bio: 'Etsy Expert at Creative Stack Agency helping sellers with shop setup, listings and marketplace presentation.',
-    image: 'https://ui-avatars.com/api/?name=Iqra&background=c2410c&color=fff&size=400',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1791604438/e5q71pcn8oahfxpn8fcs.jpg',
     socials: {},
   },
   {
@@ -121,7 +121,7 @@ export const initialAuthors: Author[] = [
     name: 'Khalil Ahmad',
     position: 'Developer',
     bio: 'Developer at Creative Stack Agency working on websites and web application features.',
-    image: 'https://ui-avatars.com/api/?name=Khalil+Ahmad&background=334155&color=fff&size=400',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1787728865/sng7hyojbzsftz4yjive.jpg',
     socials: {},
   },
   {
@@ -129,7 +129,7 @@ export const initialAuthors: Author[] = [
     name: 'Fiaz Ahmad',
     position: 'Developer',
     bio: 'Developer at Creative Stack Agency working on backend features, APIs and application security basics.',
-    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1791571658/bhw6qkd9iakzpxdaly2z.png',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1791604472/l9b8odfkkjqplxjyzcif.jpg',
     socials: {},
   },
   {
@@ -137,7 +137,7 @@ export const initialAuthors: Author[] = [
     name: 'Muhammad Noman',
     position: 'Developer',
     bio: 'Developer at Creative Stack Agency contributing to websites, tools and business documentation workflows.',
-    image: 'https://ui-avatars.com/api/?name=Muhammad+Noman&background=475569&color=fff&size=400',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1787728887/tnucla4avhy0g4c6yg9e.jpg',
     socials: {},
   },
   {
@@ -145,7 +145,7 @@ export const initialAuthors: Author[] = [
     name: 'Shumaila Zulfqar',
     position: 'Developer',
     bio: 'Developer at Creative Stack Agency working on WordPress websites, technical SEO and site performance.',
-    image: 'https://ui-avatars.com/api/?name=Shumaila+Zulfqar&background=be185d&color=fff&size=400',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1787728888/ca3bahfokm3r28k2je3n.jpg',
     socials: {},
   },
   {
@@ -153,7 +153,7 @@ export const initialAuthors: Author[] = [
     name: 'Ayesha Aslam',
     position: 'Developer',
     bio: 'Developer at Creative Stack Agency working on websites, content presentation and user-facing features.',
-    image: 'https://ui-avatars.com/api/?name=Ayesha+Aslam&background=9333ea&color=fff&size=400',
+    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1787728848/alxsvhobswoydqi4boxn.jpg',
     socials: {},
   },
 ];
