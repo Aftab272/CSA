@@ -269,9 +269,7 @@ Details: www.creativestackagency.dev/services` + cta;
           <div className="relative px-5 py-4 border-b border-white/10 bg-gradient-to-r from-blue-900/50 via-indigo-900/30 to-slate-900/70 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
               <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-400 p-0.5 shadow-lg shadow-blue-500/30 flex items-center justify-center">
-                <div className="w-full h-full rounded-[14px] bg-[#090d1a] flex items-center justify-center text-cyan-400">
-                  <Bot size={22} className="animate-pulse" />
-                </div>
+                <img src="/images/beemim-ai.jpg" alt="Beemim AI" className="w-full h-full rounded-[14px] object-cover" />
                 <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-[#090d1a]" />
               </div>
               <div>
@@ -304,9 +302,7 @@ Details: www.creativestackagency.dev/services` + cta;
                 className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {msg.role === 'assistant' && (
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-sm">
-                    <Bot size={16} />
-                  </div>
+                  <img src="/images/beemim-ai.jpg" alt="Beemim AI" className="w-8 h-8 rounded-full object-cover shrink-0 mt-0.5 shadow-sm" />
                 )}
 
                 <div
