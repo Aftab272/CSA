@@ -1,15 +1,15 @@
 import React from 'react';
-import { Instagram, Facebook, Music2, Youtube, Twitter, AtSign, Ghost, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 const channels = [
-  { name: 'Instagram', handle: '@creativestackagency', url: 'https://www.instagram.com/creativestackagency', Icon: Instagram, gradient: 'from-pink-500 via-rose-500 to-amber-500' },
-  { name: 'Facebook', handle: 'Creative Stack Agency', url: 'https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/', Icon: Facebook, gradient: 'from-blue-600 to-blue-500' },
-  { name: 'TikTok', handle: '@creative.stack.ag', url: 'https://www.tiktok.com/@creative.stack.ag', Icon: Music2, gradient: 'from-slate-900 to-slate-700' },
-  { name: 'YouTube', handle: 'Creative Stack Agency', url: '', Icon: Youtube, gradient: 'from-red-600 to-red-500' },
-  { name: 'Snapchat', handle: 'Creative Stack Agency', url: '', Icon: Ghost, gradient: 'from-yellow-400 to-amber-500' },
-  { name: 'Twitter / X', handle: 'Creative Stack Agency', url: '', Icon: Twitter, gradient: 'from-slate-800 to-black' },
-  { name: 'Threads', handle: '@creativestackagency', url: 'https://www.threads.net/@creativestackagency', Icon: AtSign, gradient: 'from-neutral-900 to-neutral-700' },
-  { name: 'WhatsApp', handle: '+92 302 7434569', url: 'https://wa.me/923027434569', Icon: MessageCircle, gradient: 'from-emerald-500 to-green-600' },
+  { name: 'Instagram', handle: '@creativestackagency', url: 'https://www.instagram.com/creativestackagency', icon: '/images/social/instagram.jpg' },
+  { name: 'Facebook', handle: 'Creative Stack Agency', url: 'https://www.facebook.com/people/Creative-Stack-Agency/61590618728298/', icon: '/images/social/facebook.jpg' },
+  { name: 'TikTok', handle: '@creative.stack.ag', url: 'https://www.tiktok.com/@creative.stack.ag', icon: '/images/social/tiktok.jpg' },
+  { name: 'YouTube', handle: 'Creative Stack Agency', url: '', icon: '/images/social/youtube.jpg' },
+  { name: 'Snapchat', handle: 'Creative Stack Agency', url: '', icon: '/images/social/snapchat.jpg' },
+  { name: 'Twitter / X', handle: 'Creative Stack Agency', url: '', icon: '/images/social/twitter.jpg' },
+  { name: 'Threads', handle: '@creativestackagency', url: 'https://www.threads.net/@creativestackagency', icon: '/images/social/threads.jpg' },
+  { name: 'WhatsApp', handle: '+92 302 7434569', url: 'https://wa.me/923027434569', icon: '/images/social/whatsapp.jpg' },
 ];
 
 export default function SocialShowcase() {
@@ -23,10 +23,10 @@ export default function SocialShowcase() {
         </div>
         <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
           <div className="flex gap-4 sm:gap-5 w-max animate-[social-marquee_40s_linear_infinite] hover:[animation-play-state:paused]">
-            {[...channels, ...channels].map(({ name, handle, url, Icon, gradient }, idx) => {
+            {[...channels, ...channels].map(({ name, handle, url, icon }, idx) => {
               const inner = (
                 <>
-                  <span className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${gradient} text-white flex items-center justify-center mb-3`}><Icon className="w-6 h-6" /></span>
+                  <img src={icon} alt={`${name} official icon`} loading="lazy" className="w-12 h-12 rounded-2xl object-cover mb-3 shadow-sm" />
                   <h3 className="font-extrabold text-base flex items-center gap-1.5">{name}{url && <ArrowUpRight className="w-4 h-4 text-gray-400" />}</h3>
                   <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">{handle}</p>
                 </>
