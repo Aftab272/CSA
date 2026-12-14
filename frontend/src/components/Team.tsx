@@ -37,7 +37,7 @@ const getLeaderBadgeLabel = (m: TeamMemberContent): string => {
   if (pos.includes('founder') || role.includes('founder')) return 'Founder';
   if (pos.includes('team lead') || role.includes('team lead')) return 'Team Lead';
   if (pos.includes('lead') || role.includes('lead')) return 'Team Lead';
-  return '';
+  return m.badge || m.position || m.role || '';
 };
 
 // Normalize leadership titles/links so card, subtitle and modal stay consistent
@@ -73,10 +73,10 @@ const normalizeMember = (m: TeamMemberContent): TeamMemberContent => {
   ];
   for (const [key, title] of confirmedTitles) {
     if (name.includes(key)) {
-      return { ...m, position: title, role: title, badge: title === 'Team Lead' ? 'Team Lead' : '' };
+      return { ...m, position: title, role: title, badge: title };
     }
   }
-  return { ...m, position: 'Developer', role: 'Developer', badge: '' };
+  return { ...m, position: 'Developer', role: 'Developer', badge: 'Developer' };
 };
 
 const getOptimizedTeamImage = (url?: string): string => {
@@ -90,7 +90,7 @@ const getOptimizedTeamImage = (url?: string): string => {
 const MemberCard: React.FC<MemberCardProps> = ({ member, onSelect }) => {
   const leaderWeight = getLeaderWeight(member);
   const badgeLabel = getLeaderBadgeLabel(member);
-  const showBadge = Boolean(badgeLabel && leaderWeight >= 7);
+  const showBadge = Boolean(badgeLabel);
 
   return (
     <motion.div
