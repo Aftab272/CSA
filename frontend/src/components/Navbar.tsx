@@ -44,13 +44,13 @@ export default function Navbar() {
     <>
       <nav 
         data-google-ad-ignore="true"
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 font-sans px-4 md:px-8 py-4 ${
-          isScrolled 
-            ? 'bg-white/85 dark:bg-primary/85 backdrop-blur-xl border-b border-gray-200/80 dark:border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.2)]' 
-            : 'bg-transparent'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 font-sans px-4 md:px-8 ${
+          isScrolled
+            ? 'py-2.5 bg-white/90 dark:bg-primary/90 backdrop-blur-xl border-b border-gray-200/80 dark:border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.25)]'
+            : 'py-3.5 bg-white/70 dark:bg-primary/60 backdrop-blur-md border-b border-gray-200/50 dark:border-white/5'
         }`}
       >
-        <div className="flex items-center justify-between">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3.5 hover:opacity-90 transition duration-300">
             <img 
               src={currentLogo} 
@@ -58,7 +58,7 @@ export default function Navbar() {
               width={64}
               height={64}
               decoding="async" 
-              className="h-12 w-12 sm:h-14 sm:w-14 md:h-16 md:w-16 object-contain transition-transform duration-300 hover:scale-105" 
+              className="h-10 w-10 sm:h-11 sm:w-11 md:h-12 md:w-12 shrink-0 object-contain transition-transform duration-300 hover:scale-105" 
             />
             <div className="flex flex-col">
               <span className="text-gray-900 dark:text-white text-lg md:text-xl font-bold font-display leading-none tracking-wide hidden sm:block">
@@ -71,20 +71,20 @@ export default function Navbar() {
           </Link>
           
           {/* Desktop Menu */}
-          <div className="hidden lg:flex gap-8 text-gray-700 dark:text-white font-medium text-sm">
+          <div className="hidden lg:flex items-center gap-1 text-gray-700 dark:text-white font-medium text-sm">
             {menuItems.map((item) => (
               <Link
                 key={item.label}
                 to={item.to}
-                className={`transition-all duration-300 relative group py-1 ${
-                  isLinkActive(item) 
-                    ? 'text-blue-600 dark:text-blue-400 font-bold' 
-                    : 'text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-white'
+                className={`transition-all duration-300 relative group rounded-full px-3.5 py-2 ${
+                  isLinkActive(item)
+                    ? 'bg-blue-600/10 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-bold'
+                    : 'text-gray-700 dark:text-gray-200 hover:bg-gray-900/5 dark:hover:bg-white/10 hover:text-blue-700 dark:hover:text-white'
                 }`}
               >
                 {item.label}
-                <span className={`absolute -bottom-1 left-0 h-[2px] bg-blue-600 dark:bg-blue-500 transition-all duration-300 ${
-                  isLinkActive(item) ? 'w-full shadow-[0_0_10px_rgba(59,130,246,0.8)]' : 'w-0 group-hover:w-full'
+                <span className={`absolute bottom-1 left-1/2 -translate-x-1/2 h-[2px] rounded-full bg-blue-600 dark:bg-blue-400 transition-all duration-300 ${
+                  isLinkActive(item) ? 'w-5' : 'w-0 group-hover:w-5'
                 }`}></span>
               </Link>
             ))}
