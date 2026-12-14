@@ -153,7 +153,7 @@ export const initialAuthors: Author[] = [
     name: 'Ayesha Aslam',
     position: 'Developer',
     bio: 'Developer at Creative Stack Agency working on websites, content presentation and user-facing features.',
-    image: 'https://res.cloudinary.com/z6sk8xam/image/upload/v1787728848/alxsvhobswoydqi4boxn.jpg',
+    image: 'https://www.creativestackagency.dev/images/team/ayesha-aslam.jpg',
     socials: {},
   },
 ];
