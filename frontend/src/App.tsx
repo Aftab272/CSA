@@ -37,6 +37,10 @@ const RefundPolicy = lazy(() => import('./pages/legal/RefundPolicy'));
 const CancellationPolicy = lazy(() => import('./pages/legal/CancellationPolicy'));
 const CopyrightPolicy = lazy(() => import('./pages/legal/CopyrightPolicy'));
 const AcceptableUsePolicy = lazy(() => import('./pages/legal/AcceptableUsePolicy'));
+const SnapReelPrivacyPolicy = lazy(() => import('./pages/legal/SnapReelLegal').then(m => ({ default: m.SnapReelPrivacyPolicy })));
+const SnapReelTerms = lazy(() => import('./pages/legal/SnapReelLegal').then(m => ({ default: m.SnapReelTerms })));
+const SnapReelCommunityGuidelines = lazy(() => import('./pages/legal/SnapReelLegal').then(m => ({ default: m.SnapReelCommunityGuidelines })));
+const SnapReelAccountDeletion = lazy(() => import('./pages/legal/SnapReelLegal').then(m => ({ default: m.SnapReelAccountDeletion })));
 const TeamPage = lazy(() => import('./pages/TeamPage'));
 const CoursesPage = lazy(() => import('./pages/CoursesPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
@@ -304,6 +308,11 @@ export default function App() {
               <Route path="/cancellation-policy" element={<CancellationPolicy />} />
               <Route path="/copyright-policy" element={<CopyrightPolicy />} />
               <Route path="/acceptable-use-policy" element={<AcceptableUsePolicy />} />
+              <Route path="/snapreel/privacy-policy" element={<SnapReelPrivacyPolicy />} />
+              <Route path="/snapreel/terms" element={<SnapReelTerms />} />
+              <Route path="/snapreel/community-guidelines" element={<SnapReelCommunityGuidelines />} />
+              <Route path="/snapreel/account-deletion" element={<SnapReelAccountDeletion />} />
+              <Route path="/snapreel/delete-account" element={<Navigate to="/snapreel/account-deletion" replace />} />
               {/* Catch-all 404 Route for SEO & AdSense compliance */}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

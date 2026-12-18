@@ -116,6 +116,11 @@ const routes = [
   'copyright-policy',
   'acceptable-use-policy',
   'disclaimer',
+  'snapreel/privacy-policy',
+  'snapreel/terms',
+  'snapreel/community-guidelines',
+  'snapreel/account-deletion',
+  'snapreel/delete-account',
 ];
 
 routes.forEach((route) => {
