@@ -290,6 +290,16 @@ export default function Hero() {
         <div className="absolute top-1/4 left-10 w-72 sm:w-96 h-72 sm:h-96 bg-blue-500/15 dark:bg-blue-600/20 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none z-[3]" />
         <div className="absolute bottom-10 right-10 w-80 sm:w-[500px] h-80 sm:h-[500px] bg-indigo-500/15 dark:bg-indigo-600/20 rounded-full blur-[110px] sm:blur-[160px] pointer-events-none z-[3]" />
         
+        {/* New Year 2027 confetti accents (decorative) */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-[3]">
+          <span className="absolute top-[14%] left-[8%] w-2 h-2 rounded-full bg-amber-400/70 animate-pulse" />
+          <span className="absolute top-[22%] left-[46%] w-1.5 h-1.5 rounded-full bg-yellow-300/80 animate-pulse" />
+          <span className="absolute top-[12%] right-[12%] w-2 h-2 rounded-full bg-amber-300/70 animate-pulse" />
+          <span className="absolute top-[38%] right-[6%] w-1.5 h-1.5 rounded-full bg-indigo-400/70 animate-pulse" />
+          <span className="absolute bottom-[24%] left-[5%] w-1.5 h-1.5 rounded-full bg-blue-400/70 animate-pulse" />
+          <span className="absolute bottom-[16%] right-[38%] w-2 h-2 rounded-full bg-amber-400/60 animate-pulse" />
+        </div>
+
         {/* Subtle Cyber Grid Overlay */}
         <div 
           className="absolute inset-0 opacity-[0.03] dark:opacity-[0.07] pointer-events-none z-[3]"
@@ -318,7 +328,24 @@ export default function Hero() {
         
         {/* Left Column: Headlines & Call to Actions */}
         <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-center lg:text-left w-full min-w-0 max-w-full">
-          
+
+          {/* Happy New Year 2027 celebration banner */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="relative inline-flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl sm:rounded-full bg-gradient-to-r from-amber-500/15 via-yellow-400/20 to-amber-500/15 dark:from-amber-400/15 dark:via-yellow-300/20 dark:to-amber-400/15 border border-amber-500/40 dark:border-amber-300/40 shadow-[0_0_25px_rgba(245,158,11,0.25)] max-w-full"
+          >
+            <Sparkles size={15} className="text-amber-600 dark:text-amber-300 shrink-0" aria-hidden="true" />
+            <span className="text-sm sm:text-base font-extrabold tracking-wide bg-gradient-to-r from-amber-700 via-yellow-600 to-amber-700 dark:from-amber-200 dark:via-yellow-300 dark:to-amber-200 bg-clip-text text-transparent">
+              Happy New Year 2027
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline text-amber-500/70">•</span>
+            <span className="text-[11px] sm:text-sm font-medium text-gray-700 dark:text-gray-200">
+              Creative Stack Agency celebrates new beginnings
+            </span>
+          </motion.div>
+
           {/* Badge: AI / Tech Innovation */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
