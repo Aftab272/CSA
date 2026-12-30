@@ -21,6 +21,7 @@ import { AdminProvider, useAdmin } from './context/AdminContext';
 import Analytics from './components/Analytics';
 import CustomCursor from './components/CustomCursor';
 import CookieConsentBanner from './components/CookieConsentBanner';
+import NewYearCelebrationOverlay from './components/NewYearCelebrationOverlay';
 import { Rocket, Sparkles, ShieldCheck, Zap, ArrowRight, Code2, CheckCircle2 } from 'lucide-react';
 
 
@@ -70,6 +71,7 @@ function AppContent() {
 
   return (
       <div className="min-h-screen bg-primary text-gray-900 dark:text-white transition-colors duration-300 relative overflow-hidden">
+        <NewYearCelebrationOverlay />
         <CustomCursor />
         {/* Dynamic Animated Background Mesh */}
         <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
