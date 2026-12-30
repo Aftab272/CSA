@@ -156,6 +156,22 @@ export default function NewYearCelebrationOverlay() {
           </p>
         </div>
 
+        {/* Complete team celebration video: tap to play with sound */}
+        <div className="csa-celebration-rise mt-8 w-full max-w-[340px]" style={{ animationDelay: '0.25s' }}>
+          <video
+            src="/videos/happy-new-year-2027.mp4"
+            poster="/images/new-year-2027-team.jpg"
+            controls
+            playsInline
+            preload="metadata"
+            aria-label="Watch the Creative Stack Agency team Happy New Year 2027 celebration video"
+            className="aspect-[9/16] w-full rounded-3xl border-2 border-amber-300/60 bg-black shadow-[0_20px_60px_rgba(245,196,81,0.25)]"
+          />
+          <p className="mt-3 text-center text-xs font-semibold uppercase tracking-wider text-amber-200/90">
+            Watch our team celebration video
+          </p>
+        </div>
+
         {/* All 14 team members celebrating together */}
         <div className="mt-10 grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-7">
           {defaultAuthors.map((member, index) => (
