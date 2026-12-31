@@ -1,6 +1,7 @@
 import React from 'react';
 import PageShell from './PageShell';
 import Projects from '../components/Projects';
+import ProjectDemoVideos from '../components/ProjectDemoVideos';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Code2, Layers, Rocket } from 'lucide-react';
@@ -43,6 +44,9 @@ export default function ProjectsPage() {
 
       {/* Projects Component */}
       <Projects />
+
+      {/* Project Demo Videos */}
+      <ProjectDemoVideos />
 
       {/* Results & Stats */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
