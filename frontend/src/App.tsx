@@ -14,6 +14,7 @@ import TeamVideosSection from './components/TeamVideosSection';
 import SocialShowcase from './components/SocialShowcase';
 import Footer from './components/Footer';
 import Projects from './components/Projects';
+import ProjectDemoVideos from './components/ProjectDemoVideos';
 import FloatingContact from './components/FloatingContact';
 import ScrollToTop from './components/ScrollToTop';
 import { Helmet } from 'react-helmet-async';
@@ -162,6 +163,7 @@ function AppContent() {
       <Services limit={3} showExploreLink={true} />
       <About />
       <Projects limit={3} showExploreLink={true} />
+      <ProjectDemoVideos />
       <Courses limit={3} showExploreLink={true} />
       <TeamVideosSection />
       <SocialShowcase />
